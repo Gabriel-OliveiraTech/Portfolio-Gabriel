@@ -14,9 +14,9 @@ Legenda: `[ ]` a fazer · `[x]` feito · 👤 = precisa de algo seu (informaçã
 - [ ] Criar a imagem de prévia para compartilhamento (Open Graph: título, descrição e imagem), para o link aparecer bonito no LinkedIn
 - [ ] 👤 Domínio próprio (ex.: `gabrieloliveira.dev`): registrar o domínio e preencher `domain_name` e `hosted_zone_name` no `terraform.tfvars`. Custo: cerca de US$ 12–15 por ano + US$ 0,50 por mês da zona no Route 53
 - [x] Versionar o projeto no Git (repositório local, branch `main`)
-- [ ] 👤 Criar o repositório no GitHub e enviar o código (`git push`)
+- [x] Repositório no GitHub: [Portfolio-Gabriel](https://github.com/Gabriel-OliveiraTech/Portfolio-Gabriel)
 - [ ] Deploy automático com GitHub Actions + OIDC (sem chaves fixas): a cada push, publica no S3 e invalida o cache do CloudFront
-- [ ] Linkar o repositório no card "Este portfólio"
+- [x] Linkar o repositório no card "Este portfólio"
 - [ ] Divulgar: colocar o link no perfil e no "Destaque" do LinkedIn, no README do GitHub e no currículo
 
 ## 2. Mostrar raciocínio de arquiteto (prioridade) - `No momento, não será necessário realizar essa seção, mas ela está aqui para referência futura.` 
