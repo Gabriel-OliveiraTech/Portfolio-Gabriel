@@ -9,3 +9,5 @@ terraform.tfvars
 
 # Páginas temporárias de teste
 site/_*-test.html
+
+CHECKLIST.md
