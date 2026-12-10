@@ -349,7 +349,9 @@ if (!reduceMotion) {
     ticking = false;
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  requestAnimationFrame(onScroll);
+  // Primeiro cálculo só quando o navegador estiver ocioso: no carregamento ele forçava o layout (~100 ms no celular).
+  // No topo da página a barra já começa vazia, então não há diferença visível.
+  (window.requestIdleCallback || ((fn) => setTimeout(fn, 200)))(() => requestAnimationFrame(onScroll), { timeout: 1000 });
 
   // Holofote que segue o mouse nos cards
   document.querySelectorAll(".card").forEach((card) => {
