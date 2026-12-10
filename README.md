@@ -41,6 +41,7 @@ Os detalhes de cada recurso estão em [docs/infraestrutura.md](docs/infraestrutu
 - **Certificações e roadmap de estudos** gerados a partir de um único arquivo JSON ([guia](docs/certificacoes.md)).
 - **Recomendações** do LinkedIn, experiência e currículo em PDF.
 - **Fundo animado** com um diagrama de arquitetura cloud desenhado em canvas.
+- **Prévia ao compartilhar** (Open Graph e Twitter Card): imagem, título e descrição no LinkedIn, WhatsApp e Slack.
 
 ### Qualidade
 
@@ -72,7 +73,7 @@ portfolio/
 ├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano)
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── docs/                 # guias: infraestrutura e certificações
-└── design/               # fontes dos diagramas (draw.io) e estudos visuais
+└── design/               # fontes dos diagramas (draw.io), imagem de prévia (og-image.html) e estudos visuais
 ```
 
 ---
@@ -114,4 +115,3 @@ terraform apply
 ## Próximos passos
 
 - Deploy automático com GitHub Actions + OIDC, sem chaves de acesso fixas
-- Imagem de prévia (Open Graph) para compartilhamento no LinkedIn

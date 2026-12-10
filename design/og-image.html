@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Fonte da imagem de prévia (Open Graph), 1200 × 630, publicada em site/assets/og-image.jpg.
+     Para gerar de novo, na raiz do projeto:
+       google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 \
+         --window-size=1200,630 --virtual-time-budget=3000 --screenshot=og.png "file://$PWD/design/og-image.html"
+       python3 -c "from PIL import Image; Image.open('og.png').convert('RGB').save('site/assets/og-image.jpg', quality=88, optimize=True, progressive=True)"
+     Ao mudar o texto (ex.: nova certificação), gere de novo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>OG image</title>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../site/assets/fonts/inter-var-latin.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("../site/assets/fonts/jetbrains-mono-var-latin.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: "Inter", sans-serif;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Diagrama de arquitetura ao fundo (mesma linguagem do fundo do site) */
+  .diagram { position: absolute; inset: 0; }
+
+  .content {
+    position: absolute; left: 80px; top: 72px; bottom: 64px; width: 580px;
+    display: flex; flex-direction: column;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; color: #e2e8f0; }
+  .brand svg { width: 40px; height: 40px; }
+  .brand b { color: #f59e0b; font-weight: 400; }
+
+  h1 { margin-top: 64px; font-size: 64px; line-height: 1.05; font-weight: 750; letter-spacing: -0.02em; }
+  .role { margin-top: 20px; font-size: 28px; color: #b6c2d2; }
+  .role span { color: #f59e0b; }
+
+  .chips { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip {
+    padding: 9px 16px; border-radius: 8px;
+    border: 1px solid #1e2a44; background: #111a2e;
+    font-size: 19px; color: #e2e8f0;
+  }
+  .chip i { font-style: normal; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; vertical-align: 2px; }
+
+  .url { margin-top: auto; font-size: 22px; color: #b6c2d2; }
+  .url::before { content: "$ "; color: #f59e0b; }
+
+  .photo {
+    position: absolute; right: 80px; top: 115px;
+    width: 300px; height: 400px; border-radius: 16px;
+    object-fit: cover; object-position: center 20%;
+    border: 1px solid #1e2a44;
+    box-shadow: 0 0 0 8px #0b1120, 0 0 0 9px #1e2a44;
+  }
+  .accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(#f59e0b, #38bdf8); }
+</style>
+</head>
+<body>
+  <!-- Linhas e nós no estilo de um diagrama de rede: VPC, subnets e conexões ortogonais -->
+  <svg class="diagram" viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+    <g stroke="#1e2a44" stroke-width="1.5">
+      <rect x="740" y="60" width="420" height="510" rx="14" stroke-dasharray="6 6"/>
+      <path d="M740 200 H700"/>
+      <path d="M740 470 H700"/>
+      <path d="M1160 330 H1200"/>
+      <path d="M950 570 V630"/>
+    </g>
+    <g fill="#111a2e" stroke="#1e2a44" stroke-width="1.5">
+      <rect x="672" y="186" width="28" height="28" rx="6"/>
+      <rect x="672" y="456" width="28" height="28" rx="6"/>
+    </g>
+    <text x="756" y="88" fill="#475569" font-family="JetBrains Mono, monospace" font-size="14">vpc · us-east-1</text>
+    <circle cx="686" cy="200" r="3" fill="#38bdf8"/>
+    <circle cx="686" cy="470" r="3" fill="#f59e0b"/>
+  </svg>
+
+  <div class="accent-bar"></div>
+
+  <div class="content">
+    <div class="brand mono">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M9.5 25h14a5.5 5.5 0 0 0 .9-10.93A8 8 0 0 0 9.1 12.6 6.2 6.2 0 0 0 9.5 25z" stroke="url(#g)" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 19.5l2.5 2.5 4.5-5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>gabriel<b>.</b>oliveira</span>
+    </div>
+
+    <h1>Gabriel Andrade<br>de Oliveira</h1>
+    <p class="role">Cloud Engineer <span>·</span> Arquitetura de Soluções</p>
+
+    <div class="chips">
+      <span class="chip"><i style="background:#f59e0b"></i>4x AWS Certified</span>
+      <span class="chip"><i style="background:#3b82f6"></i>Azure AZ-104</span>
+      <span class="chip"><i style="background:#ef4444"></i>OCI Migration Architect</span>
+    </div>
+
+    <p class="url mono">gabrieloliveira-cloud.com.br</p>
+  </div>
+
+  <img class="photo" src="../site/assets/perfil-840.jpg" alt="">
+</body>
+</html>

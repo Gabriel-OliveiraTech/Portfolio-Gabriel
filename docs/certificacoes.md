@@ -63,6 +63,15 @@ Você só edita esse arquivo. O site cuida do resto:
 
 Pronto: ela sai do roadmap, entra na lista, as metas são renumeradas e o contador é atualizado.
 
+**Se a nova certificação for da AWS** (o "4x AWS Certified" muda), atualize também os textos fixos, que o JSON não alcança:
+
+| Onde | O que mudar |
+|---|---|
+| `site/index.html`, no `<head>` | O número em `description`, `og:description`, `twitter:description` e `og:image:alt` |
+| `design/og-image.html` | A etiqueta "4x AWS Certified". Depois gere a imagem de novo (o comando está no início do arquivo) |
+
+O Google e o LinkedIn leem esses textos direto do HTML, sem rodar o JavaScript que monta o contador.
+
 ### 2. Tirei uma certificação que não estava no roadmap
 
 Copie um bloco de certificação já conquistada, cole onde quer que ela apareça e troque os dados, com `"status": "earned"`.
