@@ -109,6 +109,7 @@ Valores que pertencem ao código: regras técnicas, cálculos e expressões reap
 | `price_class` | Pontos de presença usados. `PriceClass_All` inclui o Brasil |
 | `web_acl_id` | Liga o WAF. Obrigatório no plano Free |
 | `aliases` | O domínio próprio. Sem domínio, fica só o `*.cloudfront.net` |
+| `tags` | `Name` exibido no console da AWS, somado às tags padrão (`Project`, `ManagedBy`) |
 | `origin` | Aponta para o bucket, usando o OAC |
 | `viewer_protocol_policy` | Redireciona HTTP para HTTPS |
 | `allowed_methods` | Só `GET` e `HEAD`: é impossível enviar dados ou apagar algo pelo site |

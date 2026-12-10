@@ -205,6 +205,10 @@ resource "aws_cloudfront_distribution" "site" {
   web_acl_id          = aws_wafv2_web_acl.site.arn # obrigatório no plano Free
   aliases             = local.use_domain ? [var.domain_name] : []
 
+  tags = {
+    Name = "Portfólio - Gabriel Andrade de Oliveira"
+  }
+
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
     origin_id                = "s3-site"
