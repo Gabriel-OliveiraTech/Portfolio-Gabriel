@@ -2,7 +2,7 @@
 
 Site pessoal bilíngue (PT/EN) de um Cloud Engineer em direção a Arquiteto de Soluções. O site é estático e fica hospedado na AWS, com toda a infraestrutura escrita em Terraform.
 
-🌐 **Site:** [gabrieloliveira-cloud.com.br](https://gabrieloliveira-cloud.com.br) (publicação em andamento)
+🌐 **Site:** [gabrieloliveira-cloud.com.br](https://gabrieloliveira-cloud.com.br)
 💼 **LinkedIn:** [gabrieloliveira-tech](https://www.linkedin.com/in/gabrieloliveira-tech)
 
 ---
@@ -97,7 +97,7 @@ cd infra/bootstrap
 terraform init
 terraform apply -var aws_profile=SEU_PERFIL
 
-# 2. Site (com o bloco backend "s3" do main.tf ativado)
+# 2. Site (state no bucket criado acima)
 cd ..
 cp terraform.tfvars.example terraform.tfvars   # preencha o perfil da AWS (o domínio já é o padrão)
 terraform init

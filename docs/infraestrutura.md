@@ -26,7 +26,7 @@ Visitante ──HTTPS──► Route 53 ──► CloudFront (plano Free) ──
 | Bloco | O que faz |
 |---|---|
 | `terraform` | Exige Terraform 1.6+ e fixa os providers: `aws ~> 6.69` (necessário para o plano Free) e `random` |
-| `backend "s3"` (comentado) | Estado remoto no bucket `gabrieloliveira-cloud-tfstate`, criado pelo bootstrap (seção 11). Ativar antes do primeiro `apply` |
+| `backend "s3"` | Estado remoto no bucket `gabrieloliveira-cloud-tfstate`, criado pelo bootstrap (seção 11), com trava nativa do S3 |
 | `provider "aws"` | Provider principal: região de `var.region`, perfil de `var.aws_profile` e as tags `Project` e `ManagedBy` em todos os recursos |
 | `provider "aws"` (`us_east_1`) | Provider fixo em us-east-1, usado pelo WAF, pelo certificado e pelo plano, que só existem nessa região |
 
@@ -267,7 +267,7 @@ O bucket do state não pode ser criado pelo próprio projeto que guarda o state 
 | Passo | Comando | Onde |
 |---|---|---|
 | 1 | `terraform init` e `terraform apply -var aws_profile=Gabriel_Cloud` | `infra/bootstrap/` |
-| 2 | Descomentar o bloco `backend "s3"` | `infra/main.tf` |
+| 2 | Conferir o bloco `backend "s3"` (já ativo no código) | `infra/main.tf` |
 | 3 | `terraform init` (ou `terraform init -migrate-state`, se já houver state local) | `infra/` |
 | 4 | `terraform plan` e `terraform apply` | `infra/` |
 

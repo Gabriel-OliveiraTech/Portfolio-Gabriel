@@ -11,14 +11,13 @@ terraform {
     }
   }
 
-  # State remoto no S3. O bucket é criado pelo infra/bootstrap/ (rode-o antes).
-  # Depois do bootstrap, descomente e rode "terraform init" (com -migrate-state, se já houver state local).
-  # backend "s3" {
-  #   bucket       = "gabrieloliveira-cloud-tfstate"
-  #   key          = "portfolio/terraform.tfstate"
-  #   region       = "us-east-1"
-  #   use_lockfile = true
-  # }
+  # State remoto no S3. O bucket é criado pelo infra/bootstrap/ (rode-o antes do primeiro "terraform init").
+  backend "s3" {
+    bucket       = "gabrieloliveira-cloud-tfstate"
+    key          = "portfolio/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
