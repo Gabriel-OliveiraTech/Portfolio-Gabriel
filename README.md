@@ -70,6 +70,7 @@ portfolio/
 │   ├── data/certs.json   # fonte única das certificações
 │   └── assets/           # imagens, selos, diagramas, fontes, currículo
 ├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano)
+│   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── docs/                 # guias: infraestrutura e certificações
 └── design/               # fontes dos diagramas (draw.io) e estudos visuais
 ```
@@ -91,7 +92,13 @@ O servidor local é necessário porque o navegador bloqueia a leitura do `certs.
 **Publicar**
 
 ```bash
-cd infra
+# 1. Uma vez só: bucket S3 do state remoto
+cd infra/bootstrap
+terraform init
+terraform apply -var aws_profile=SEU_PERFIL
+
+# 2. Site (com o bloco backend "s3" do main.tf ativado)
+cd ..
 cp terraform.tfvars.example terraform.tfvars   # preencha o perfil da AWS (o domínio já é o padrão)
 terraform init
 terraform plan
@@ -106,6 +113,5 @@ terraform apply
 
 ## Próximos passos
 
-- Estado do Terraform em um bucket S3 remoto
 - Deploy automático com GitHub Actions + OIDC, sem chaves de acesso fixas
 - Imagem de prévia (Open Graph) para compartilhamento no LinkedIn

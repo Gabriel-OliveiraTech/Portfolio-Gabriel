@@ -16,6 +16,7 @@ Visitante ──HTTPS──► Route 53 ──► CloudFront (plano Free) ──
 | [`domain.tf`](../infra/domain.tf) | Domínio: zona do Route 53, certificado do ACM e registros DNS |
 | [`variables.tf`](../infra/variables.tf) | Valores informados por quem usa o código |
 | [`outputs.tf`](../infra/outputs.tf) | Valores exibidos ao final do `apply` |
+| [`bootstrap/`](../infra/bootstrap) | Terraform separado que cria o bucket do state (seção 11) |
 | [`terraform.tfvars.example`](../infra/terraform.tfvars.example) | Modelo do `terraform.tfvars` (o arquivo real fica fora do Git) |
 
 ---
@@ -25,7 +26,7 @@ Visitante ──HTTPS──► Route 53 ──► CloudFront (plano Free) ──
 | Bloco | O que faz |
 |---|---|
 | `terraform` | Exige Terraform 1.6+ e fixa os providers: `aws ~> 6.69` (necessário para o plano Free) e `random` |
-| `backend "s3"` (comentado) | Lugar do estado remoto. Deve ser ativado antes do primeiro `apply` |
+| `backend "s3"` (comentado) | Estado remoto no bucket `gabrieloliveira-cloud-tfstate`, criado pelo bootstrap (seção 11). Ativar antes do primeiro `apply` |
 | `provider "aws"` | Provider principal: região de `var.region`, perfil de `var.aws_profile` e as tags `Project` e `ManagedBy` em todos os recursos |
 | `provider "aws"` (`us_east_1`) | Provider fixo em us-east-1, usado pelo WAF, pelo certificado e pelo plano, que só existem nessa região |
 
@@ -229,6 +230,48 @@ Valores de quem usa o código, preenchidos no `terraform.tfvars`.
 | `site_url` | URL final: o domínio, ou o `*.cloudfront.net` se não houver domínio |
 | `bucket_name` | Nome gerado do bucket. Usado pelo deploy automático |
 | `distribution_id` | ID da distribuição. Usado na invalidação pelo deploy automático |
+
+---
+
+## 11. Bootstrap do state remoto
+
+O state é o arquivo em que o Terraform anota tudo o que criou. Sem ele, o Terraform "esquece" os recursos e tenta criá-los de novo. Guardar o state em um bucket S3 protege contra a perda do computador e permite que o GitHub Actions use o mesmo state.
+
+O bucket do state não pode ser criado pelo próprio projeto que guarda o state nele (problema do ovo e da galinha). Por isso existe um Terraform separado em [`infra/bootstrap/`](../infra/bootstrap), rodado uma vez só.
+
+| Recurso | O que faz |
+|---|---|
+| `aws_s3_bucket` | Cria o bucket `gabrieloliveira-cloud-tfstate` |
+| `lifecycle { prevent_destroy = true }` | Impede que um `terraform destroy` apague o bucket e todo o histórico do state |
+| `aws_s3_bucket_public_access_block` | Bloqueia todo acesso público |
+| `aws_s3_bucket_ownership_controls` | Desliga as ACLs |
+| `aws_s3_bucket_server_side_encryption_configuration` | Criptografia AES256. O state pode conter dados sensíveis dos recursos |
+| `aws_s3_bucket_versioning` | Guarda as versões anteriores do state, para voltar se algo der errado |
+| `aws_s3_bucket_lifecycle_configuration` | Mantém as 10 versões antigas mais recentes por 90 dias e limpa uploads incompletos depois de 7 dias |
+| `aws_s3_bucket_policy` (`DenyInsecureTransport`) | Recusa qualquer acesso sem HTTPS |
+
+| Configuração do backend | O que faz |
+|---|---|
+| `bucket = "gabrieloliveira-cloud-tfstate"` | Bucket criado pelo bootstrap |
+| `key = "portfolio/terraform.tfstate"` | Caminho do state dentro do bucket. Outros projetos podem usar o mesmo bucket com outra `key` |
+| `use_lockfile = true` | Trava nativa do S3 (Terraform 1.10+): impede duas execuções ao mesmo tempo, sem precisar de DynamoDB |
+
+| Variável do bootstrap | Padrão | O que faz |
+|---|---|---|
+| `region` | `us-east-1` | Região do bucket do state |
+| `aws_profile` | `null` | Perfil do AWS CLI |
+| `state_bucket_name` | `gabrieloliveira-cloud-tfstate` | Nome do bucket, único no mundo |
+
+**Ordem de execução:**
+
+| Passo | Comando | Onde |
+|---|---|---|
+| 1 | `terraform init` e `terraform apply -var aws_profile=Gabriel_Cloud` | `infra/bootstrap/` |
+| 2 | Descomentar o bloco `backend "s3"` | `infra/main.tf` |
+| 3 | `terraform init` (ou `terraform init -migrate-state`, se já houver state local) | `infra/` |
+| 4 | `terraform plan` e `terraform apply` | `infra/` |
+
+O state do próprio bootstrap fica local (`infra/bootstrap/terraform.tfstate`, fora do Git). Como ele só tem um bucket protegido contra exclusão, perder esse arquivo não afeta o site.
 
 ---
 
