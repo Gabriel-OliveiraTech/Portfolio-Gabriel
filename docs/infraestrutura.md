@@ -1,0 +1,249 @@
+# Infraestrutura do portfólio
+
+Como o site é hospedado na AWS e o que cada parte do Terraform faz. Todo o código fica em [`infra/`](../infra).
+
+## Visão geral
+
+```
+Visitante ──HTTPS──► Route 53 ──► CloudFront (plano Free) ──OAC──► S3 privado (us-east-1)
+                                     ▲            ▲
+                                  AWS WAF     Certificado ACM
+```
+
+| Arquivo | Conteúdo |
+|---|---|
+| [`main.tf`](../infra/main.tf) | Providers, locals, bucket S3, CloudFront, WAF, plano Free e invalidação de cache |
+| [`domain.tf`](../infra/domain.tf) | Domínio: zona do Route 53, certificado do ACM e registros DNS |
+| [`variables.tf`](../infra/variables.tf) | Valores informados por quem usa o código |
+| [`outputs.tf`](../infra/outputs.tf) | Valores exibidos ao final do `apply` |
+| [`terraform.tfvars.example`](../infra/terraform.tfvars.example) | Modelo do `terraform.tfvars` (o arquivo real fica fora do Git) |
+
+---
+
+## 1. Configuração geral
+
+| Bloco | O que faz |
+|---|---|
+| `terraform` | Exige Terraform 1.6+ e fixa os providers: `aws ~> 6.69` (necessário para o plano Free) e `random` |
+| `backend "s3"` (comentado) | Lugar do estado remoto. Deve ser ativado antes do primeiro `apply` |
+| `provider "aws"` | Provider principal: região de `var.region`, perfil de `var.aws_profile` e as tags `Project` e `ManagedBy` em todos os recursos |
+| `provider "aws"` (`us_east_1`) | Provider fixo em us-east-1, usado pelo WAF, pelo certificado e pelo plano, que só existem nessa região |
+
+**Por que dois providers:** o CloudFront é global, mas é administrado a partir de us-east-1, então o certificado, o WAF e o plano precisam nascer lá. O bucket pode ficar em qualquer região. Com o provider fixo, trocar a região do bucket não quebra o resto.
+
+| Recurso | Precisa estar em us-east-1? | Por quê |
+|---|---|---|
+| Certificado ACM | Sim | O CloudFront só aceita certificados de us-east-1 |
+| WAF | Sim | O escopo `CLOUDFRONT` só existe em us-east-1 |
+| Plano Free | Sim | A API dos planos só existe em us-east-1 |
+| Bucket S3 | Não | É só a origem. O CloudFront busca onde ele estiver |
+| Zona do Route 53 | Não tem região | O Route 53 é global |
+
+---
+
+## 2. Locals
+
+Valores que pertencem ao código: regras técnicas, cálculos e expressões reaproveitadas.
+
+| Local | Valor | O que faz |
+|---|---|---|
+| `site_dir` | `"${path.module}/../site"` | Caminho da pasta do site, que funciona em qualquer máquina |
+| `use_domain` | `var.domain_name != ""` | `true` se um domínio foi informado. Liga ou desliga tudo o que é de domínio |
+| `content_types` | `{ html = "text/html; charset=utf-8", ... }` | Tabela de extensão para Content-Type. O S3 não descobre o tipo sozinho |
+| `cache_revalidate` | `"public, max-age=0, s-maxage=86400, must-revalidate"` | Regra de cache dos arquivos que mudam a cada deploy |
+| `cache_by_ext` | `{ html = ..., woff2 = "max-age=31536000, immutable" }` | Cache-Control por extensão |
+| `cache_default` | `"public, max-age=86400"` | Cache das extensões que não estão na tabela (imagens, PDF) |
+| `site_files` | `fileset(local.site_dir, "**")` | Lista de todos os arquivos do site |
+
+**Content-Type:** sem ele, os arquivos iriam como `application/octet-stream`. O navegador baixaria o HTML em vez de exibir, e bloquearia CSS e JS por causa do header `X-Content-Type-Options: nosniff`. O `charset=utf-8` garante os acentos.
+
+**Cache-Control:**
+
+| Arquivos | No navegador | No CloudFront | Por quê |
+|---|---|---|---|
+| HTML, CSS, JS, JSON, TXT | Revalida a cada visita (resposta `304` se nada mudou) | 1 dia | Mudam a cada deploy. A invalidação limpa o CloudFront na hora |
+| Fontes (`woff2`) | 1 ano, `immutable` | 1 ano | Nunca mudam. Para trocar uma fonte, mude também o nome do arquivo |
+| Imagens e PDF | 1 dia | 1 dia | Mudam pouco |
+
+| Parte do Cache-Control | Quem obedece | Significado |
+|---|---|---|
+| `public` | Todos | Pode ser guardado por navegador e CDN |
+| `max-age=N` | Navegador | Guarda por N segundos |
+| `s-maxage=N` | Só o CloudFront | Guarda por N segundos, ignorando o `max-age` |
+| `must-revalidate` | Navegador | Ao vencer, precisa perguntar ao servidor antes de usar |
+| `immutable` | Navegador | Nunca pergunta, porque o arquivo não muda |
+
+---
+
+## 3. Bucket S3 privado
+
+| Recurso | O que faz |
+|---|---|
+| `random_id.suffix` | Gera 8 caracteres aleatórios para o nome do bucket, que precisa ser único no mundo |
+| `aws_s3_bucket` | Cria o bucket `portfolio-gabriel-<sufixo>` na região de `var.region` |
+| `aws_s3_bucket_public_access_block` | Bloqueia todo acesso público (as 4 opções). É isso que torna o bucket privado |
+| `aws_s3_bucket_ownership_controls` | Desliga as ACLs. O acesso fica só por política |
+| `aws_s3_bucket_server_side_encryption_configuration` | Criptografia AES256 |
+| `aws_s3_bucket_versioning` | Guarda as versões anteriores dos arquivos |
+| `aws_s3_bucket_lifecycle_configuration` | Apaga as versões antigas depois de 30 dias, mantendo as 5 mais recentes |
+| `aws_iam_policy_document` + `aws_s3_bucket_policy` | Única porta de entrada: só o CloudFront desta distribuição lê (`s3:GetObject` com `AWS:SourceArn`) |
+| `aws_s3_object` | Envia cada arquivo de `site/` com Content-Type e Cache-Control. O `etag` (MD5) faz só os arquivos alterados serem reenviados |
+
+**Por que us-east-1:** quem atende os visitantes é o CloudFront, a partir do ponto de presença mais próximo (inclusive São Paulo). O bucket só é lido quando o cache expira, então a região dele quase não afeta a velocidade. Além disso, us-east-1 costuma ser a região mais barata.
+
+---
+
+## 4. CloudFront
+
+| Recurso | O que faz |
+|---|---|
+| `aws_cloudfront_origin_access_control` | Identidade (OAC) que o CloudFront usa para ler o bucket. Assina toda requisição com SigV4 |
+| `data.aws_cloudfront_cache_policy` | Política gerenciada `CachingOptimized`: respeita o Cache-Control de cada arquivo e comprime com gzip e brotli |
+| `data.aws_cloudfront_response_headers_policy` | Política gerenciada `SecurityHeadersPolicy`: HSTS, `nosniff`, bloqueio de iframe de outro site e `Referrer-Policy` |
+| `aws_cloudfront_distribution` | A distribuição (detalhes abaixo) |
+
+| Configuração | O que faz |
+|---|---|
+| `default_root_object` | Quem acessa `/` recebe o `index.html` |
+| `price_class` | Pontos de presença usados. `PriceClass_All` inclui o Brasil |
+| `web_acl_id` | Liga o WAF. Obrigatório no plano Free |
+| `aliases` | O domínio próprio. Sem domínio, fica só o `*.cloudfront.net` |
+| `origin` | Aponta para o bucket, usando o OAC |
+| `viewer_protocol_policy` | Redireciona HTTP para HTTPS |
+| `allowed_methods` | Só `GET` e `HEAD`: é impossível enviar dados ou apagar algo pelo site |
+| `compress` | Comprime HTML, CSS e JS |
+| `custom_error_response` | Página inexistente: o 403 do S3 privado vira um 404 mostrando a home |
+| `restrictions` | Nenhum país bloqueado |
+| `viewer_certificate` | Com domínio, usa o certificado do ACM com SNI e TLS 1.2 no mínimo |
+
+**Política CachingOptimized:**
+
+| Configuração | Valor | Significado |
+|---|---|---|
+| TTL mínimo | 1 segundo | Nunca guarda por menos que isso |
+| TTL padrão | 1 dia | Usado quando o arquivo não tem Cache-Control |
+| TTL máximo | 1 ano | Nunca guarda por mais que isso |
+
+**Segurança:** bucket privado + OAC + política com `AWS:SourceArn` garantem que ninguém acessa o S3 direto. Todo acesso passa pelo CloudFront e pelo WAF.
+
+---
+
+## 5. WAF
+
+| Configuração | O que faz |
+|---|---|
+| `aws_wafv2_web_acl` | Firewall de aplicação com escopo `CLOUDFRONT`, em us-east-1 |
+| `default_action { allow }` | Libera tudo o que nenhuma regra bloquear |
+| `dynamic "rule"` | Cria as 3 regras a partir de uma lista, sem repetir código |
+| `AWSManagedRulesCommonRuleSet` | Ataques web comuns (lista OWASP): XSS, caminhos suspeitos, tamanhos anormais |
+| `AWSManagedRulesAmazonIpReputationList` | Bloqueia IPs identificados pela AWS como maliciosos |
+| `AWSManagedRulesKnownBadInputsRuleSet` | Bloqueia explorações conhecidas, como Log4j |
+| `visibility_config` | Métricas no CloudWatch e amostras das requisições bloqueadas |
+
+O plano Free permite até 5 regras e aqui usamos 3. Fora do plano, esse WAF custaria cerca de US$ 8 por mês.
+
+---
+
+## 6. Plano Free do CloudFront
+
+| Configuração | O que faz |
+|---|---|
+| `aws_pricingplanmanager_subscription` | Assina o plano de preço fixo do CloudFront |
+| `plan_family = "CloudFront"` | Família do plano |
+| `plan_tier = "FREE"` | Plano gratuito |
+| `resource_arns` | O que entra no plano: a distribuição, o WAF e a zona do Route 53 |
+
+| Incluso por mês | Limite |
+|---|---|
+| Requisições no CloudFront | 1 milhão |
+| Transferência de dados | 100 GB |
+| Regras de WAF | 5 |
+| Registros na zona do Route 53 | 50 |
+| Armazenamento no S3 (créditos) | 5 GB |
+
+| Situação | Sem plano (pagar pelo uso) | Com o plano Free |
+|---|---|---|
+| Pouco acesso | Centavos + cerca de US$ 8 do WAF + US$ 0,50 da zona | US$ 0 |
+| Pico de acesso | A conta sobe junto | Continua US$ 0. Só um uso alto e contínuo pode ter a velocidade reduzida |
+
+**Regras:**
+- Cada plano cobre uma distribuição com um domínio principal, e cada conta pode ter até 3 planos Free.
+- Contas no "AWS Free Tier" não podem assinar.
+- Com o plano ativo, a AWS bloqueia a exclusão da distribuição. No `destroy`, o Terraform cancela a assinatura antes, porque ela depende da distribuição.
+- No plano Free, só as políticas gerenciadas de cache e de headers são aceitas. As personalizadas exigem o plano Business.
+
+---
+
+## 7. Deploy e invalidação
+
+| Configuração | O que faz |
+|---|---|
+| `terraform_data.invalidate` | Recurso "gatilho". Não cria nada na AWS |
+| `triggers_replace` | Calcula o MD5 de cada arquivo do site. Se algum mudou, dispara a invalidação |
+| `local-exec` | Roda `aws cloudfront create-invalidation --paths '/*'` para os visitantes verem a versão nova |
+| `depends_on` | Só invalida depois que todos os arquivos foram enviados |
+
+As primeiras 1.000 invalidações por mês são gratuitas, e `/*` conta como uma só.
+
+---
+
+## 8. Domínio
+
+| Recurso | O que faz |
+|---|---|
+| `data.aws_route53_zone` | Lê a zona que já existe no Route 53. Não cria nem altera |
+| `data.aws_acm_certificate` | Lê o certificado já emitido (`ISSUED`) em us-east-1. Se houver mais de um, pega o mais recente |
+| `aws_route53_record` (A e AAAA) | Liga o domínio ao CloudFront: A para IPv4, AAAA para IPv6 |
+| `allow_overwrite = true` | Se já existir um registro (ex.: de uma distribuição antiga), ele é substituído sem erro |
+
+Tudo isso só existe com `domain_name` preenchido (`count`/`for_each` com `local.use_domain`).
+
+---
+
+## 9. Variáveis
+
+Valores de quem usa o código, preenchidos no `terraform.tfvars`.
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `region` | `us-east-1` | Região do bucket |
+| `aws_profile` | `null` | Perfil do AWS CLI (`null` = credenciais padrão) |
+| `bucket_prefix` | `portfolio-gabriel` | Começo do nome do bucket e do WAF |
+| `price_class` | `PriceClass_All` | Pontos de presença usados |
+| `domain_name` | `""` | Domínio do site. Vazio = usa o `*.cloudfront.net` |
+| `hosted_zone_name` | `""` | Zona do Route 53 que contém o domínio |
+
+**Variable ou locals?**
+
+| O valor pertence a... | Use | Exemplos |
+|---|---|---|
+| Quem usa o código: cada pessoa ou ambiente coloca o seu | `variable` | domínio, perfil, região |
+| O próprio código: regra técnica, cálculo ou expressão repetida | `locals` | tipos de arquivo, regras de cache, `use_domain` |
+
+---
+
+## 10. Saídas
+
+| Output | Para que serve |
+|---|---|
+| `site_url` | URL final: o domínio, ou o `*.cloudfront.net` se não houver domínio |
+| `bucket_name` | Nome gerado do bucket. Usado pelo deploy automático |
+| `distribution_id` | ID da distribuição. Usado na invalidação pelo deploy automático |
+
+---
+
+## Comandos
+
+| Comando | O que faz | Altera a AWS? |
+|---|---|---|
+| `terraform fmt -check -recursive` | Confere a formatação | Não |
+| `terraform validate` | Confere sintaxe e referências | Não |
+| `terraform plan` | Mostra o que seria criado ou alterado | Não |
+| `terraform apply` | Cria ou altera os recursos | Sim |
+| `terraform output` | Mostra a URL, o bucket e o ID da distribuição | Não |
+
+Para conferir de qual ponto de presença o site foi servido (`GRU` = São Paulo):
+
+```bash
+curl -sI https://gabrieloliveira-cloud.com.br | grep -i x-amz-cf-pop
+```

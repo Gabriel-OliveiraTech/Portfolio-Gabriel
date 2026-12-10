@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.0"
+      version = "~> 6.69" # 6.69+ traz o aws_pricingplanmanager_subscription (planos do CloudFront)
     }
     random = {
       source  = "hashicorp/random"
@@ -22,6 +22,20 @@ terraform {
 
 provider "aws" {
   region  = var.region
+  profile = var.aws_profile
+
+  default_tags {
+    tags = {
+      Project   = "portfolio"
+      ManagedBy = "terraform"
+    }
+  }
+}
+
+# WAF do CloudFront, certificado do ACM e planos do CloudFront ficam sempre em us-east-1
+provider "aws" {
+  alias   = "us_east_1"
+  region  = "us-east-1"
   profile = var.aws_profile
 
   default_tags {
@@ -188,6 +202,7 @@ resource "aws_cloudfront_distribution" "site" {
   comment             = "Portfolio - Gabriel Andrade de Oliveira"
   default_root_object = "index.html"
   price_class         = var.price_class
+  web_acl_id          = aws_wafv2_web_acl.site.arn # obrigatório no plano Free
   aliases             = local.use_domain ? [var.domain_name] : []
 
   origin {
@@ -222,10 +237,73 @@ resource "aws_cloudfront_distribution" "site" {
 
   viewer_certificate {
     cloudfront_default_certificate = !local.use_domain
-    acm_certificate_arn            = local.use_domain ? aws_acm_certificate_validation.site[0].certificate_arn : null
+    acm_certificate_arn            = local.use_domain ? data.aws_acm_certificate.site[0].arn : null
     ssl_support_method             = local.use_domain ? "sni-only" : null
     minimum_protocol_version       = local.use_domain ? "TLSv1.2_2021" : null
   }
+}
+
+# ---------------------------------------------------------------------------
+# WAF: o plano Free exige um web ACL (escopo CLOUDFRONT, em us-east-1)
+# Regras gerenciadas pela AWS, sugeridas na documentação como proteção básica.
+# ---------------------------------------------------------------------------
+resource "aws_wafv2_web_acl" "site" {
+  provider    = aws.us_east_1
+  name        = "${var.bucket_prefix}-waf"
+  description = "Web ACL do portfolio - regras gerenciadas da AWS"
+  scope       = "CLOUDFRONT"
+
+  default_action {
+    allow {}
+  }
+
+  dynamic "rule" {
+    for_each = ["AWSManagedRulesCommonRuleSet", "AWSManagedRulesAmazonIpReputationList", "AWSManagedRulesKnownBadInputsRuleSet"]
+    content {
+      name     = rule.value
+      priority = rule.key
+
+      override_action {
+        none {}
+      }
+
+      statement {
+        managed_rule_group_statement {
+          vendor_name = "AWS"
+          name        = rule.value
+        }
+      }
+
+      visibility_config {
+        cloudwatch_metrics_enabled = true
+        metric_name                = rule.value
+        sampled_requests_enabled   = true
+      }
+    }
+  }
+
+  visibility_config {
+    cloudwatch_metrics_enabled = true
+    metric_name                = "${var.bucket_prefix}-waf"
+    sampled_requests_enabled   = true
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Plano Free do CloudFront (preço fixo, sem cobrança por uso excedente)
+# Inclui a distribuição, o WAF e, com domínio, a zona do Route 53.
+# Enquanto a distribuição estiver no plano, a AWS bloqueia excluí-la; o Terraform
+# cancela a assinatura antes (ela depende da distribuição).
+# ---------------------------------------------------------------------------
+resource "aws_pricingplanmanager_subscription" "site" {
+  provider    = aws.us_east_1
+  plan_family = "CloudFront"
+  plan_tier   = "FREE"
+
+  resource_arns = concat(
+    [aws_cloudfront_distribution.site.arn, aws_wafv2_web_acl.site.arn],
+    local.use_domain ? [data.aws_route53_zone.site[0].arn] : [],
+  )
 }
 
 # Limpa o cache do CloudFront sempre que algum arquivo do site mudar

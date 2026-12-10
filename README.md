@@ -1,0 +1,111 @@
+# Portfólio · Gabriel Andrade de Oliveira
+
+Site pessoal bilíngue (PT/EN) de um Cloud Engineer em direção a Arquiteto de Soluções. O site é estático e fica hospedado na AWS, com toda a infraestrutura escrita em Terraform.
+
+🌐 **Site:** [gabrieloliveira-cloud.com.br](https://gabrieloliveira-cloud.com.br) (publicação em andamento)
+💼 **LinkedIn:** [gabrieloliveira-tech](https://www.linkedin.com/in/gabrieloliveira-tech)
+
+---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U([Visitante]) -->|HTTPS| R53[Route 53<br/>gabrieloliveira-cloud.com.br]
+    R53 --> CF[CloudFront<br/>plano Free]
+    WAF[AWS WAF<br/>regras gerenciadas] -.protege.-> CF
+    ACM[ACM<br/>certificado TLS] -.-> CF
+    CF -->|OAC · SigV4| S3[(S3 privado<br/>us-east-1)]
+    TF[Terraform] -.provisiona.-> S3
+    TF -.-> CF
+    TF -.-> WAF
+```
+
+| Camada | Serviço | Decisão |
+|---|---|---|
+| Hospedagem | **S3 privado** | Sem acesso público. Só o CloudFront lê, via Origin Access Control (OAC) |
+| Entrega | **CloudFront** | HTTPS obrigatório, cache por tipo de arquivo, compressão e pontos de presença no Brasil |
+| Segurança | **AWS WAF** | Regras gerenciadas da AWS: OWASP comum, reputação de IP e entradas maliciosas conhecidas |
+| Domínio | **Route 53 + ACM** | Domínio próprio com certificado TLS 1.2+ |
+| Custo | **Plano Free do CloudFront** | Preço fixo de US$ 0 por mês, com CloudFront, WAF e Route 53 inclusos e sem cobrança por excesso |
+| IaC | **Terraform** | Tudo como código: bucket, CDN, WAF, DNS, plano, envio dos arquivos e invalidação de cache |
+
+Os detalhes de cada recurso estão em [docs/infraestrutura.md](docs/infraestrutura.md).
+
+---
+
+## O site
+
+- **Bilíngue (PT/EN)**, com troca instantânea e sem recarregar a página.
+- **Projetos e labs** em carrossel, com filtros por categoria e diagramas de arquitetura ampliáveis.
+- **Certificações e roadmap de estudos** gerados a partir de um único arquivo JSON ([guia](docs/certificacoes.md)).
+- **Recomendações** do LinkedIn, experiência e currículo em PDF.
+- **Fundo animado** com um diagrama de arquitetura cloud desenhado em canvas.
+
+### Qualidade
+
+| Lighthouse | Celular | Desktop |
+|---|---|---|
+| Desempenho | 100 | 100 |
+| Acessibilidade | 100 | 100 |
+| Boas práticas | 100 | 100 |
+| SEO | 100 | 100 |
+
+- **Desempenho:** imagens em WebP com tamanhos responsivos, fontes hospedadas no próprio site e nenhuma dependência externa.
+- **Acessibilidade:** navegação por teclado, leitor de tela, contraste WCAG AA e respeito ao modo de movimento reduzido.
+- **Segurança:** HTML, CSS e JavaScript puros, sem frameworks nem scripts de terceiros. Os dados do JSON nunca viram código (sem `innerHTML`).
+
+---
+
+## Estrutura
+
+```
+portfolio/
+├── site/                 # o site publicado
+│   ├── index.html
+│   ├── style.css
+│   ├── main.js           # idioma, carrossel, filtros, animações
+│   ├── certs.js          # monta certificações e roadmap a partir do JSON
+│   ├── bg.js             # fundo animado (canvas)
+│   ├── data/certs.json   # fonte única das certificações
+│   └── assets/           # imagens, selos, diagramas, fontes, currículo
+├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano)
+├── docs/                 # guias: infraestrutura e certificações
+└── design/               # fontes dos diagramas (draw.io) e estudos visuais
+```
+
+---
+
+## Como rodar
+
+**Localmente**
+
+```bash
+cd site
+python3 -m http.server 8765
+# abra http://localhost:8765
+```
+
+O servidor local é necessário porque o navegador bloqueia a leitura do `certs.json` quando o `index.html` é aberto direto do disco.
+
+**Publicar**
+
+```bash
+cd infra
+cp terraform.tfvars.example terraform.tfvars   # preencha perfil e domínio
+terraform init
+terraform plan
+terraform apply
+```
+
+---
+
+## Tecnologias
+
+`AWS` · `S3` · `CloudFront` · `WAF` · `Route 53` · `ACM` · `Terraform` · `HTML` · `CSS` · `JavaScript`
+
+## Próximos passos
+
+- Estado do Terraform em um bucket S3 remoto
+- Deploy automático com GitHub Actions + OIDC, sem chaves de acesso fixas
+- Imagem de prévia (Open Graph) para compartilhamento no LinkedIn
