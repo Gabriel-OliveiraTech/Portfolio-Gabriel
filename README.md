@@ -92,7 +92,7 @@ O servidor local é necessário porque o navegador bloqueia a leitura do `certs.
 
 ```bash
 cd infra
-cp terraform.tfvars.example terraform.tfvars   # preencha perfil e domínio
+cp terraform.tfvars.example terraform.tfvars   # preencha o perfil da AWS (o domínio já é o padrão)
 terraform init
 terraform plan
 terraform apply

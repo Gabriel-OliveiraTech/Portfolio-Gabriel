@@ -196,7 +196,7 @@ As primeiras 1.000 invalidações por mês são gratuitas, e `/*` conta como uma
 | `aws_route53_record` (A e AAAA) | Liga o domínio ao CloudFront: A para IPv4, AAAA para IPv6 |
 | `allow_overwrite = true` | Se já existir um registro (ex.: de uma distribuição antiga), ele é substituído sem erro |
 
-Tudo isso só existe com `domain_name` preenchido (`count`/`for_each` com `local.use_domain`).
+Tudo isso só existe com `domain_name` preenchido (`count`/`for_each` com `local.use_domain`). O padrão já é `gabrieloliveira-cloud.com.br`. Para testar sem domínio, use `domain_name = ""` no `terraform.tfvars`.
 
 ---
 
@@ -210,8 +210,8 @@ Valores de quem usa o código, preenchidos no `terraform.tfvars`.
 | `aws_profile` | `null` | Perfil do AWS CLI (`null` = credenciais padrão) |
 | `bucket_prefix` | `portfolio-gabriel` | Começo do nome do bucket e do WAF |
 | `price_class` | `PriceClass_All` | Pontos de presença usados |
-| `domain_name` | `""` | Domínio do site. Vazio = usa o `*.cloudfront.net` |
-| `hosted_zone_name` | `""` | Zona do Route 53 que contém o domínio |
+| `domain_name` | `gabrieloliveira-cloud.com.br` | Domínio do site. Vazio = usa o `*.cloudfront.net` |
+| `hosted_zone_name` | `gabrieloliveira-cloud.com.br` | Zona do Route 53 que contém o domínio |
 
 **Variable ou locals?**
 

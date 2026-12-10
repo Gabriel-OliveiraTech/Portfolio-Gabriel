@@ -25,11 +25,11 @@ variable "price_class" {
 variable "domain_name" {
   description = "Domínio do site, ex.: gabrieloliveira-cloud.com.br. Vazio = usa o domínio *.cloudfront.net."
   type        = string
-  default     = ""
+  default     = "gabrieloliveira-cloud.com.br"
 }
 
 variable "hosted_zone_name" {
   description = "Zona hospedada no Route 53 que contém o domain_name."
   type        = string
-  default     = ""
+  default     = "gabrieloliveira-cloud.com.br"
 }
