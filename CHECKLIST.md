@@ -60,7 +60,7 @@ Legenda: `[ ]` a fazer · `[x]` feito · 👤 = precisa de algo seu (informaçã
 - [x] Revisar os textos dos 6 cards novos (CI/CD, Route 53, SAM, CloudWatch, SQL Server → RDS, Azure Storage)
 - [x] Repositórios no GitHub para os labs que ainda não têm link
 - [x] Ajustes no fundo de arquitetura: mantido como está (corrigida só a intensidade no celular)
-- [ ] Corrigir o "Pepiline" no diagrama de CI/CD (decidido manter por enquanto)
+- [x] Corrigir o "Pepiline" no diagrama de CI/CD (diagrama refeito)
 
 ## 6. Atividades futuras
 
