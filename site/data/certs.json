@@ -1,0 +1,164 @@
+{
+  "_ajuda": [
+    "Guia completo: docs/certificacoes.md",
+    "status: 'earned' = conquistada (aparece na lista) | 'goal' = meta (aparece no roadmap)",
+    "Metas aparecem no roadmap na ordem deste arquivo: a primeira vira 'próxima meta'",
+    "Conquistou uma meta? Troque status para 'earned' e preencha year, validUntil (MM/AAAA), verifyUrl e badge",
+    "kind: 'certification' (conta no 'Nx AWS Certified' quando provider = aws) | 'badge' (curso, acreditação)",
+    "provider (define a cor): aws, azure, oci, gcp, finops, hashicorp, cncf. Cores e emissores novos: lista COLORS no início do site/certs.js"
+  ],
+  "certifications": [
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "certification",
+      "issuer": "AWS",
+      "name": "Solutions Architect – Associate",
+      "year": 2024,
+      "validUntil": "02/2027",
+      "badge": "assets/badges/solutions-architect.webp",
+      "verifyUrl": "https://www.credly.com/badges/9aa00cea-f3a1-41c7-8fce-50a4c055c99f"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "certification",
+      "issuer": "AWS",
+      "name": "SysOps Administrator – Associate",
+      "year": 2025,
+      "validUntil": "06/2028",
+      "badge": "assets/badges/sysops.webp",
+      "verifyUrl": "https://www.credly.com/badges/0c3ad85e-9d60-4eab-9433-f556d19b542d"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "certification",
+      "issuer": "AWS",
+      "name": "Developer – Associate",
+      "year": 2024,
+      "validUntil": "07/2027",
+      "badge": "assets/badges/developer.webp",
+      "verifyUrl": "https://www.credly.com/badges/b6b46742-81f3-4b06-89b8-de9d652e9e34"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "certification",
+      "issuer": "AWS",
+      "name": "Cloud Practitioner",
+      "year": 2023,
+      "validUntil": "06/2028",
+      "badge": "assets/badges/cloud-practitioner.webp",
+      "verifyUrl": "https://www.credly.com/badges/bd811966-1783-4b09-9228-b8ed883953b5"
+    },
+    {
+      "status": "earned",
+      "provider": "azure",
+      "kind": "certification",
+      "issuer": "Microsoft",
+      "name": "Azure Administrator Associate (AZ-104)",
+      "year": 2026,
+      "validUntil": "10/2027",
+      "badge": "assets/badges/azure-associate.svg",
+      "verifyUrl": "https://learn.microsoft.com/en-us/users/gabrieloliveira-5546/credentials/417c0dc980003756"
+    },
+    {
+      "status": "earned",
+      "provider": "oci",
+      "kind": "certification",
+      "issuer": "Oracle",
+      "name": "OCI 2025 Migration Architect Professional",
+      "year": 2025,
+      "validUntil": "10/2027",
+      "badge": "assets/badges/oracle-oci.webp",
+      "verifyUrl": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=54ACC3BD42D14D8B5D9D02610A057F9E19753503CCF667638173745D485108CF"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "badge",
+      "issuer": "AWS",
+      "name": "Well-Architected Proficient",
+      "year": 2024,
+      "badge": "assets/badges/wa-proficient.webp",
+      "verifyUrl": "https://www.credly.com/badges/88244db8-b19d-4fe5-9938-1bc90b9a2bcb"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "badge",
+      "issuer": "AWS",
+      "name": "Partner Accreditation (Technical)",
+      "year": 2023,
+      "badge": "assets/badges/partner-technical.webp",
+      "verifyUrl": "https://www.credly.com/badges/33992955-5a2a-453d-a79e-c32d3f8b4787"
+    },
+    {
+      "status": "earned",
+      "provider": "finops",
+      "kind": "badge",
+      "issuer": "FinOps Foundation",
+      "name": "Introduction to FinOps",
+      "year": 2026,
+      "badge": "assets/badges/finops.webp",
+      "verifyUrl": "https://verify.skilljar.com/c/q5j62qgunxp2"
+    },
+    {
+      "status": "earned",
+      "provider": "aws",
+      "kind": "badge",
+      "issuer": "AWS",
+      "name": "AWS Academy Graduate – Cloud Foundations",
+      "year": 2023,
+      "badge": "assets/badges/academy.webp",
+      "verifyUrl": "https://www.credly.com/badges/0423618b-a128-4ff0-9657-6890369176d2"
+    },
+    {
+      "status": "goal",
+      "provider": "aws",
+      "kind": "certification",
+      "issuer": "AWS",
+      "code": "SAP-C02",
+      "name": "AWS Certified Solutions Architect – Professional",
+      "goal": {
+        "pt": "Desenhar arquiteturas complexas em escala: multi-conta, migração, alta disponibilidade e otimização de custos.",
+        "en": "Design complex architectures at scale: multi-account, migration, high availability and cost optimization."
+      }
+    },
+    {
+      "status": "goal",
+      "provider": "finops",
+      "kind": "certification",
+      "issuer": "FinOps Foundation",
+      "code": "FOCP",
+      "name": "FinOps Certified Practitioner",
+      "goal": {
+        "pt": "Reforçar os conhecimentos dos princípios FinOps e consolidar a prática que já aplico em ambientes e calculadoras.",
+        "en": "Strengthen my knowledge of FinOps principles and consolidate the practice I already apply to cloud environments and cost calculators."
+      }
+    },
+    {
+      "status": "goal",
+      "provider": "hashicorp",
+      "kind": "certification",
+      "issuer": "HashiCorp",
+      "name": "Terraform Associate",
+      "goal": {
+        "pt": "Aprimorar as habilidades em infraestrutura como código que uso no dia a dia.",
+        "en": "Sharpen the infrastructure as code skills I use every day."
+      }
+    },
+    {
+      "status": "goal",
+      "provider": "cncf",
+      "kind": "certification",
+      "issuer": "CNCF · Linux Foundation",
+      "name": "CKA – Certified Kubernetes Administrator",
+      "goal": {
+        "pt": "Dominar a orquestração de containers com Kubernetes.",
+        "en": "Master container orchestration with Kubernetes."
+      }
+    }
+  ]
+}

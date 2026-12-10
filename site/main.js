@@ -86,8 +86,6 @@ const EN = {
   "skip": "Skip to content",
   "hero.status": "Open to new opportunities",
   "hero.photo": "Photo of Gabriel Andrade de Oliveira",
-  "cert.verify": "Verify",
-  "cert.valid": "Valid until",
   "proj.10.t": "CI/CD pipeline with CodePipeline and ECS",
   "proj.10.d": "A GitHub pull request triggers CodePipeline with CodeBuild and tests; merging into main builds, packages and deploys to ECS through CodeDeploy, with images in ECR, migrations on RDS and credentials in Secrets Manager.",
   "proj.11.t": "Global monitoring with Route 53 Health Checks",
@@ -126,11 +124,6 @@ const EN = {
   "car.of": "of",
   "road.title": "Study roadmap",
   "road.sub": "Upcoming certifications, in priority order.",
-  "road.next": "next goal",
-  "road.1": "Design complex architectures at scale: multi-account, migration, high availability and cost optimization.",
-  "road.2": "Formalize the FinOps practice I already apply in cost calculators and sales proposals.",
-  "road.3": "Validate the infrastructure as code I use every day and in this very website.",
-  "road.4": "Container orchestration with Kubernetes, building on my experience with ECS and Docker.",
   "rec.title": "Recommendations",
   "rec.1": "Extremely competent, a great professional to work with on a team, always ready to help. […] I had the opportunity to work together on implementing a solution that sent Zabbix alert notifications via WhatsApp, centralizing alerts and making NOC escalation more efficient.",
   "rec.1.role": "Monitoring & Observability Analyst",
@@ -167,6 +160,7 @@ function setLang(lang) {
   });
   document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
   localStorage.setItem("lang", lang);
+  document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
 }
 
 const saved = localStorage.getItem("lang");
@@ -313,7 +307,7 @@ lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.
 
 if (!reduceMotion) {
   // Revelação escalonada: título de cada seção e itens dos grupos
-  const groups = [".section > h2", "#proj-grid > .card", ".certs > li", ".road > li", ".timeline > li", ".about > *", ".edu > *", ".recs > .rec", ".contact .cta"];
+  const groups = [".section > h2", "#proj-grid > .card", ".timeline > li", ".about > *", ".edu > *", ".recs > .rec", ".contact .cta"];
   const items = [];
   groups.forEach((sel) => {
     const parents = new Map();
@@ -329,6 +323,12 @@ if (!reduceMotion) {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.04, rootMargin: "0px 0px -40px 0px" });
   items.forEach((el) => io.observe(el));
+  // Itens criados depois do carregamento (ex.: certificações do certs.js) entram na mesma animação
+  window.revealItems = (els) => els.forEach((el, n) => {
+    el.style.setProperty("--i", Math.min(n % 6, 8));
+    el.classList.add("stagger");
+    io.observe(el);
+  });
 
   // Digitação do "whoami"
   const typed = document.getElementById("typed");
