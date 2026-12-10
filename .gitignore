@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.terraform.lock.hcl.bak
+
+# Claude Code (permissões locais)
+.claude/settings.local.json
+
+# Páginas temporárias de teste
+site/_*-test.html

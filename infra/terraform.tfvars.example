@@ -1,0 +1,4 @@
+# Copie para terraform.tfvars e ajuste.
+# aws_profile      = "meu-perfil-sso"
+# domain_name      = "gabrieloliveira-cloud.com.br"
+# hosted_zone_name = "gabrieloliveira-cloud.com.br"

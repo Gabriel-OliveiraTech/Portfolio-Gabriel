@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opções de fundo · portfólio</title>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../site/assets/fonts/inter-var-latin.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("../site/assets/fonts/jetbrains-mono-var-latin.woff2") format("woff2"); }
+  :root { --bg: #0b1120; --bg-2: #111a2e; --line: #1e2a44; --text: #e2e8f0; --muted: #94a3b8; --accent: #f59e0b; --accent-2: #38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #05080f; color: var(--text); font: 15px/1.6 "Inter", system-ui, sans-serif; padding: 2rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  .intro { color: var(--muted); margin: 0 0 2rem; max-width: 70ch; }
+  .opt { margin: 0 0 2.5rem; }
+  .opt h2 { font-size: 1.05rem; margin: 0 0 .25rem; }
+  .opt h2 b { color: var(--accent); font-family: "JetBrains Mono", monospace; margin-right: .4rem; }
+  .opt p.desc { color: var(--muted); margin: 0 0 .8rem; max-width: 90ch; font-size: .9rem; }
+  .tagline { display: inline-block; font: 600 .72rem "JetBrains Mono", monospace; color: #34d399; background: #34d39914; padding: .1rem .5rem; border-radius: 5px; margin-left: .4rem; vertical-align: middle; }
+
+  /* Mock do site (hero + seção) */
+  .demo { position: relative; height: 520px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); isolation: isolate; }
+  .mock { position: relative; z-index: 2; padding: 2.2rem 2.5rem; height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 1.6rem; }
+  .mock .k { font: .8rem "JetBrains Mono", monospace; color: var(--accent); }
+  .mock .n { font-size: 2rem; font-weight: 700; margin: .1rem 0; letter-spacing: -.02em; }
+  .mock .r { color: var(--accent-2); font-weight: 600; }
+  .mock .sec { font: 600 1.05rem "Inter"; margin-bottom: .7rem; } .mock .sec span { color: var(--accent); font-family: "JetBrains Mono", monospace; margin-right: .4rem; }
+  .mock .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .mock .card { background: #111a2ee6; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; min-height: 150px; }
+  .mock .card i { display: block; height: 70px; border-radius: 8px; background: linear-gradient(135deg, #1e293b, #0f172a); margin-bottom: .7rem; }
+  .mock .card b { display: block; font-size: .9rem; } .mock .card s { display: block; height: 8px; width: 80%; border-radius: 4px; background: #1e293b; margin-top: .5rem; text-decoration: none; }
+
+  /* ---------- 0. Atual ---------- */
+  .o0 .grid { position: absolute; inset: 0; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 45% at 50% 15%, #000, transparent); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); }
+  .o0 .b1 { width: 380px; height: 380px; background: #f59e0b; top: -140px; right: 8%; opacity: .18; }
+  .o0 .b2 { width: 420px; height: 420px; background: #0ea5e9; top: -40px; right: 30%; opacity: .14; }
+  .o0 .fade { position: absolute; inset: 230px 0 0 0; background: linear-gradient(transparent, var(--bg) 40%); }
+
+  /* ---------- A. Aurora contínua + grão ---------- */
+  .oA .b1 { width: 420px; height: 420px; background: #f59e0b; top: -120px; right: 6%; opacity: .16; animation: d1 18s ease-in-out infinite alternate; }
+  .oA .b2 { width: 460px; height: 460px; background: #0ea5e9; top: 160px; left: -120px; opacity: .14; animation: d2 22s ease-in-out infinite alternate; }
+  .oA .b3 { width: 380px; height: 380px; background: #6366f1; bottom: -160px; right: 20%; opacity: .14; animation: d3 26s ease-in-out infinite alternate; }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @keyframes d1 { to { transform: translate(-120px, 80px) scale(1.15); } }
+  @keyframes d2 { to { transform: translate(160px, -60px) scale(.9); } }
+  @keyframes d3 { to { transform: translate(-100px, -80px) scale(1.1); } }
+
+  /* ---------- B. Rede de nuvem (canvas) ---------- */
+  .oB canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .oB .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 40%, var(--bg) 100%); }
+
+  /* ---------- C. Pontos + holofote do mouse ---------- */
+  .oC .dots { position: absolute; inset: 0; background-image: radial-gradient(#94a3b833 1px, transparent 1.4px); background-size: 22px 22px; }
+  .oC .dots-hi { position: absolute; inset: 0; background-image: radial-gradient(#f59e0bcc 1.2px, transparent 1.6px); background-size: 22px 22px;
+    mask-image: radial-gradient(220px circle at var(--x, 70%) var(--y, 30%), #000, transparent 70%); }
+  .oC .glow { position: absolute; inset: 0; background: radial-gradient(500px circle at var(--x, 70%) var(--y, 30%), #f59e0b12, transparent 60%); }
+
+  /* ---------- D. Malha gradiente com faixas por seção ---------- */
+  .oD { background:
+      radial-gradient(60% 50% at 85% 0%, #f59e0b26, transparent 60%),
+      radial-gradient(50% 60% at 0% 35%, #0ea5e922, transparent 60%),
+      radial-gradient(60% 50% at 60% 100%, #6366f122, transparent 60%),
+      linear-gradient(180deg, #0b1120, #0a1328 50%, #0b1120); }
+  .oD .band { position: absolute; left: 0; right: 0; top: 230px; bottom: 0; background: #0f172a99; border-top: 1px solid; border-image: linear-gradient(90deg, transparent, #f59e0b66, #38bdf866, transparent) 1; }
+  .oD .lines { position: absolute; inset: 0; opacity: .5;
+    background: repeating-linear-gradient(115deg, transparent 0 38px, #ffffff05 38px 39px);
+    mask-image: linear-gradient(#000, transparent 70%); }
+
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none !important; } }
+</style>
+</head>
+<body>
+<h1>Opções de fundo para o portfólio</h1>
+<p class="intro">Cada quadro simula o topo do site e o início de uma seção. Passe o mouse sobre as opções B e C, porque elas reagem ao cursor. Todas respeitam o modo de movimento reduzido do sistema e usam só CSS ou um canvas leve.</p>
+
+<section class="opt">
+  <h2><b>0</b>Atual</h2>
+  <p class="desc">Grade técnica e manchas de luz só no topo (720 px). Abaixo disso o fundo é uma cor lisa, e por isso o resto da página fica monótono.</p>
+  <div class="demo o0"><div class="grid"></div><span class="blob b1"></span><span class="blob b2"></span><div class="fade"></div>
+    <div class="mock"><div><div class="k">~$ whoami</div><div class="n">Gabriel Andrade de Oliveira</div><div class="r">Cloud Engineer · Solutions Architecture</div></div>
+    <div><div class="sec"><span>01.</span>Projetos &amp; Labs</div><div class="cards"><div class="card"><i></i><b>Pipeline CI/CD</b><s></s></div><div class="card"><i></i><b>Route 53 Health Checks</b><s></s></div><div class="card"><i></i><b>SSM + EC2</b><s></s></div></div></div></div></div>
+</section>
+
+<section class="opt">
+  <h2><b>A</b>Aurora contínua + textura de grão <span class="tagline">recomendada</span></h2>
+  <p class="desc">As manchas de luz ficam fixas atrás da página inteira, e não só no topo, e mudam de posição devagar enquanto a pessoa rola. Uma textura de grão bem leve tira o aspecto "chapado" do azul-escuro. É a mudança mais segura: mantém a identidade atual e dá profundidade a todas as seções.</p>
+  <div class="demo oA"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grain"></div>
+    <div class="mock"><div><div class="k">~$ whoami</div><div class="n">Gabriel Andrade de Oliveira</div><div class="r">Cloud Engineer · Solutions Architecture</div></div>
+    <div><div class="sec"><span>01.</span>Projetos &amp; Labs</div><div class="cards"><div class="card"><i></i><b>Pipeline CI/CD</b><s></s></div><div class="card"><i></i><b>Route 53 Health Checks</b><s></s></div><div class="card"><i></i><b>SSM + EC2</b><s></s></div></div></div></div></div>
+</section>
+
+<section class="opt">
+  <h2><b>B</b>Rede de nuvem (topologia animada)</h2>
+  <p class="desc">Pontos que se ligam por linhas finas, como uma topologia de rede ou de nós em cloud. Os pontos flutuam devagar e se conectam ao cursor. Tem tudo a ver com Cloud/SRE e é a opção mais marcante, mas também a mais "chamativa". Usa um canvas leve, que pausa quando a aba não está visível e fica estático no modo de movimento reduzido.</p>
+  <div class="demo oB"><canvas></canvas><div class="vig"></div>
+    <div class="mock"><div><div class="k">~$ whoami</div><div class="n">Gabriel Andrade de Oliveira</div><div class="r">Cloud Engineer · Solutions Architecture</div></div>
+    <div><div class="sec"><span>01.</span>Projetos &amp; Labs</div><div class="cards"><div class="card"><i></i><b>Pipeline CI/CD</b><s></s></div><div class="card"><i></i><b>Route 53 Health Checks</b><s></s></div><div class="card"><i></i><b>SSM + EC2</b><s></s></div></div></div></div></div>
+</section>
+
+<section class="opt">
+  <h2><b>C</b>Grade de pontos + holofote do mouse</h2>
+  <p class="desc">Uma grade de pontos discreta na página toda, no estilo planta técnica (blueprint). Ao redor do cursor os pontos acendem em laranja. É elegante e combina com o holofote que já existe nos cards. No celular, sem mouse, fica só a grade estática.</p>
+  <div class="demo oC"><div class="dots"></div><div class="glow"></div><div class="dots-hi"></div>
+    <div class="mock"><div><div class="k">~$ whoami</div><div class="n">Gabriel Andrade de Oliveira</div><div class="r">Cloud Engineer · Solutions Architecture</div></div>
+    <div><div class="sec"><span>01.</span>Projetos &amp; Labs</div><div class="cards"><div class="card"><i></i><b>Pipeline CI/CD</b><s></s></div><div class="card"><i></i><b>Route 53 Health Checks</b><s></s></div><div class="card"><i></i><b>SSM + EC2</b><s></s></div></div></div></div></div>
+</section>
+
+<section class="opt">
+  <h2><b>D</b>Malha de gradiente com faixas por seção</h2>
+  <p class="desc">Um fundo estático com manchas de cor suaves (laranja, azul e roxo) e linhas diagonais finas no topo. Cada seção ganha uma faixa levemente mais clara, com um filete em degradê na borda. Não tem animação: é a opção mais leve e "corporativa" e separa bem as seções.</p>
+  <div class="demo oD"><div class="lines"></div><div class="band"></div>
+    <div class="mock"><div><div class="k">~$ whoami</div><div class="n">Gabriel Andrade de Oliveira</div><div class="r">Cloud Engineer · Solutions Architecture</div></div>
+    <div><div class="sec"><span>01.</span>Projetos &amp; Labs</div><div class="cards"><div class="card"><i></i><b>Pipeline CI/CD</b><s></s></div><div class="card"><i></i><b>Route 53 Health Checks</b><s></s></div><div class="card"><i></i><b>SSM + EC2</b><s></s></div></div></div></div></div>
+</section>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // C: holofote segue o mouse
+  const c = document.querySelector(".oC");
+  c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`); });
+
+  // B: rede de nós
+  const demo = document.querySelector(".oB"), cv = demo.querySelector("canvas"), ctx = cv.getContext("2d");
+  let W, H, nodes = [], mouse = null;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = demo.clientWidth; H = demo.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nodes = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, hub: Math.random() < .08 }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const pts = mouse ? [...nodes, { x: mouse.x, y: mouse.y, m: 1 }] : nodes;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y), max = (a.m || b.m) ? 170 : 120;
+      if (d < max) { ctx.strokeStyle = (a.m || b.m) ? `rgba(245,158,11,${(1 - d / max) * .5})` : `rgba(56,189,248,${(1 - d / max) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const n of nodes) { ctx.fillStyle = n.hub ? "#f59e0b" : "#38bdf8aa"; ctx.beginPath(); ctx.arc(n.x, n.y, n.hub ? 2.4 : 1.4, 0, 7); ctx.fill(); }
+  };
+  const tick = () => {
+    for (const n of nodes) { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; }
+    draw(); if (!reduce) requestAnimationFrame(tick);
+  };
+  demo.addEventListener("pointermove", (e) => { const r = demo.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (reduce) draw(); });
+  demo.addEventListener("pointerleave", () => { mouse = null; if (reduce) draw(); });
+  resize(); tick(); addEventListener("resize", () => { resize(); draw(); });
+</script>
+</body>
+</html>

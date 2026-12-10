@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Andrade de Oliveira | Cloud Engineer</title>
+  <meta name="description" content="Portfólio de Gabriel Andrade de Oliveira, Cloud Engineer. Arquitetura de soluções e Cloud Operations em AWS, Azure, GCP e OCI. 4x AWS Certified e Azure Administrator (AZ-104).">
+  <meta property="og:title" content="Gabriel Andrade de Oliveira | Cloud Engineer">
+  <meta property="og:description" content="Arquitetura de Soluções · Cloud Operations · 4x AWS Certified · AZ-104">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas class="arch-bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="wrap nav">
+      <a class="brand" href="#conteudo" aria-label="Gabriel Oliveira, início">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M9.5 25h14a5.5 5.5 0 0 0 .9-10.93A8 8 0 0 0 9.1 12.6 6.2 6.2 0 0 0 9.5 25z" stroke="url(#brand-g)" stroke-width="2.2" stroke-linejoin="round"/><path class="brand-check" d="M13 19.5l2.5 2.5 4.5-5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">gabriel<span>.</span>oliveira</span><span class="brand-caret" aria-hidden="true"></span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      <ul class="links" id="nav-links">
+        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#experiencia" data-i18n="nav.exp">Experiência</a></li>
+        <li><a href="#certificacoes" data-i18n="nav.certs">Certificações</a></li>
+        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+      </ul>
+      <button class="lang" id="lang-toggle" type="button">
+        <span class="sr-only">Mudar idioma / Change language: </span><span data-lang="pt">PT</span><span data-lang="en">EN</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- HERO -->
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponível para novas oportunidades</span></p>
+        <p class="kicker mono" aria-label="whoami">~$ <span id="typed">whoami</span></p>
+        <h1>Gabriel Andrade de Oliveira</h1>
+        <p class="role" data-i18n="hero.role">Cloud Engineer · Arquitetura de Soluções · Cloud Operations</p>
+        <p class="lead" data-i18n="hero.lead">Desenho, implemento e sustento soluções em nuvem (AWS, Azure, GCP e OCI, com foco em AWS), com alta disponibilidade, automação via Terraform e boas práticas do Well-Architected Framework e de FinOps.</p>
+        <ul class="stats">
+          <li><strong>4x</strong><span data-i18n="hero.stat1">AWS Certified</span></li>
+          <li><strong>~3</strong><span data-i18n="hero.stat2">anos em TI</span></li>
+          <li><strong>AZ-104</strong><span data-i18n="hero.stat3">Azure Administrator</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="#projetos"><span data-i18n="hero.cta1">Ver projetos</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn" href="assets/curriculo.pdf" download="Curriculo-Gabriel-Oliveira.pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span data-i18n="hero.cta2">Baixar currículo (PDF)</span></a>
+        </div>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source type="image/webp" srcset="assets/perfil-420.webp 420w, assets/perfil-840.webp 840w" sizes="(max-width: 760px) 200px, 360px">
+          <img src="assets/perfil-840.jpg" width="840" height="1120" alt="Foto de Gabriel Andrade de Oliveira" data-i18n-alt="hero.photo" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="wrap section">
+      <h2><span class="mono num">01.</span> <span data-i18n="proj.title">Projetos &amp; Labs</span></h2>
+      <div class="proj-bar">
+        <div class="filters" role="group" aria-label="Filtrar projetos por categoria" data-i18n-aria="filter.label">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
+          <button type="button" data-filter="containers" aria-pressed="false">Containers</button>
+          <button type="button" data-filter="redes" aria-pressed="false" data-i18n="filter.net">Redes & Segurança</button>
+          <button type="button" data-filter="automacao" aria-pressed="false" data-i18n="filter.auto">Serverless & Automação</button>
+          <button type="button" data-filter="observabilidade" aria-pressed="false" data-i18n="filter.obs">Observabilidade</button>
+          <button type="button" data-filter="dados" aria-pressed="false" data-i18n="filter.data">Dados</button>
+          <button type="button" data-filter="azure" aria-pressed="false">Azure</button>
+          <button type="button" data-filter="pro" aria-pressed="false" data-i18n="filter.pro">Profissional</button>
+        </div>
+        <div class="car-meta">
+          <span class="car-count mono"></span>
+        </div>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Projetos" data-i18n-aria="car.label">
+        <div class="track" id="proj-grid" tabindex="0">
+        <article class="card" data-cat="automacao containers">
+          <button class="thumb" type="button" data-full="assets/diagrams/cicd-full.webp"><img src="assets/diagrams/cicd-thumb.webp" srcset="assets/diagrams/cicd-sm.webp 400w, assets/diagrams/cicd-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Pipeline CI/CD com CodePipeline e ECS" data-i18n-alt="diag.10" width="640" height="515" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.10.t">Pipeline CI/CD com CodePipeline e ECS</h3>
+          <p data-i18n="proj.10.d">Pull request no GitHub dispara o CodePipeline com CodeBuild e testes; o merge na main gera build, artefato e deploy no ECS via CodeDeploy, com imagens no ECR, migrations no RDS e credenciais no Secrets Manager.</p>
+          <ul class="tags"><li>CodePipeline</li><li>CodeBuild</li><li>CodeDeploy</li><li>ECS</li><li>Secrets Manager</li></ul>
+        </article>
+        <article class="card" data-cat="observabilidade redes">
+          <button class="thumb" type="button" data-full="assets/diagrams/route53-full.webp"><img src="assets/diagrams/route53-thumb.webp" srcset="assets/diagrams/route53-sm.webp 400w, assets/diagrams/route53-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Health checks do Route 53 em três regiões" data-i18n-alt="diag.11" width="640" height="918" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.11.t">Monitoramento global com Route 53 Health Checks</h3>
+          <p data-i18n="proj.11.d">Health checks em Oregon, N. Virgínia e N. Califórnia verificam a aplicação (ALB → ECS); uma falha gera alarme no CloudWatch e alerta por e-mail via SNS.</p>
+          <ul class="tags"><li>Route 53</li><li>CloudWatch</li><li>SNS</li><li>ALB</li></ul>
+        </article>
+        <article class="card" data-cat="redes">
+          <button class="thumb" type="button" data-full="assets/diagrams/ssm-full.webp"><img src="assets/diagrams/ssm-thumb.webp" srcset="assets/diagrams/ssm-sm.webp 400w, assets/diagrams/ssm-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Acesso privado com SSM e EC2 Instance Connect" data-i18n-alt="diag.2" width="640" height="365" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.2.t">Acesso privado com SSM + EC2 Instance Connect</h3>
+          <p data-i18n="proj.2.d">SSH para EC2 privada sem IP público e sem porta 22 aberta, via bastion host, SSM e chaves temporárias, com o túnel automatizado por script.</p>
+          <ul class="tags"><li>SSM</li><li>VPC Endpoint</li><li>Bash</li><li data-i18n="tag.security">Segurança</li></ul>
+          <a class="more" href="https://github.com/Gabriel-OliveiraTech/EC2-send-key-SSM-tunnel-SSH-connect" target="_blank" rel="noopener" aria-label="GitHub: Acesso privado com SSM + EC2 Instance Connect"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+        </article>
+        <article class="card" data-cat="automacao">
+          <button class="thumb" type="button" data-full="assets/diagrams/lambda-full.webp"><img src="assets/diagrams/lambda-thumb.webp" srcset="assets/diagrams/lambda-sm.webp 400w, assets/diagrams/lambda-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: API serverless com API Gateway e Lambda" data-i18n-alt="diag.12" width="640" height="671" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.12.t">API serverless com SAM</h3>
+          <p data-i18n="proj.12.d">API provisionada com SAM CLI e CloudFormation: CloudFront na frente do API Gateway, funções Lambda e banco RDS Serverless.</p>
+          <ul class="tags"><li>Lambda</li><li>API Gateway</li><li>SAM</li><li>CloudFormation</li></ul>
+        </article>
+        <article class="card" data-cat="observabilidade">
+          <button class="thumb" type="button" data-full="assets/diagrams/cloudwatch-full.webp"><img src="assets/diagrams/cloudwatch-thumb.webp" srcset="assets/diagrams/cloudwatch-sm.webp 400w, assets/diagrams/cloudwatch-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Alarme do CloudWatch com SNS e Auto Scaling" data-i18n-alt="diag.13" width="640" height="579" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.13.t">Alarmes e escalonamento automático</h3>
+          <p data-i18n="proj.13.d">Alarme de CPU alta no CloudWatch aciona o Auto Scaling do Elastic Beanstalk e notifica a equipe por SMS e e-mail através de um tópico SNS.</p>
+          <ul class="tags"><li>CloudWatch</li><li>SNS</li><li>Auto Scaling</li><li>Elastic Beanstalk</li></ul>
+        </article>
+        <article class="card" data-cat="containers">
+          <button class="thumb" type="button" data-full="assets/diagrams/beanstalk-full.webp"><img src="assets/diagrams/beanstalk-thumb.webp" srcset="assets/diagrams/beanstalk-sm.webp 400w, assets/diagrams/beanstalk-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Elastic Beanstalk com ALB e Docker" data-i18n-alt="diag.9" width="640" height="430" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.9.t">Elastic Beanstalk + ALB com Docker</h3>
+          <p data-i18n="proj.9.d">Ambiente Dockerizado com EB CLI e Docker Compose, com automação de build e deploy e tagging de imagens no ECR.</p>
+          <ul class="tags"><li>Elastic Beanstalk</li><li>ALB</li><li>Docker</li><li>ECR</li></ul>
+        </article>
+        <article class="card" data-cat="redes dados">
+          <button class="thumb" type="button" data-full="assets/diagrams/vpc-peering-full.webp"><img src="assets/diagrams/vpc-peering-thumb.webp" srcset="assets/diagrams/vpc-peering-sm.webp 400w, assets/diagrams/vpc-peering-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: VPC Peering entre São Paulo e N. Virgínia" data-i18n-alt="diag.6" width="640" height="371" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.6.t">VPC Peering entre regiões</h3>
+          <p data-i18n="proj.6.d">Integração entre São Paulo e N. Virgínia conectando EC2 e RDS PostgreSQL, com análise de custos de tráfego entre regiões (FinOps).</p>
+          <ul class="tags"><li>VPC</li><li>RDS</li><li>FinOps</li></ul>
+        </article>
+        <article class="card" data-cat="dados">
+          <button class="thumb" type="button" data-full="assets/diagrams/sqlserver-rds-full.webp"><img src="assets/diagrams/sqlserver-rds-thumb.webp" srcset="assets/diagrams/sqlserver-rds-sm.webp 400w, assets/diagrams/sqlserver-rds-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Migração de SQL Server para RDS" data-i18n-alt="diag.14" width="640" height="335" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.14.t">Migração de SQL Server para RDS</h3>
+          <p data-i18n="proj.14.d">Backup .bak de um SQL Server em EC2 (Docker) enviado ao S3 e restaurado no RDS usando Option Group e uma role IAM de backup nativo.</p>
+          <ul class="tags"><li>RDS</li><li>SQL Server</li><li>S3</li><li data-i18n="tag.migration">Migração</li></ul>
+        </article>
+        <article class="card" data-cat="azure">
+          <button class="thumb" type="button" data-full="assets/diagrams/azure-storage-full.webp"><img src="assets/diagrams/azure-storage-thumb.webp" srcset="assets/diagrams/azure-storage-sm.webp 400w, assets/diagrams/azure-storage-thumb.webp 640w" sizes="(max-width: 640px) 86vw, (max-width: 960px) 46vw, 380px" alt="Ampliar diagrama de arquitetura: Azure Storage com Blob e File Share" data-i18n-alt="diag.15" width="640" height="699" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <h3 data-i18n="proj.15.t">Azure Storage: Blob e File Share</h3>
+          <p data-i18n="proj.15.d">Storage Account com container Blob público e File Share montado via SMB em uma VM Windows (RDP) e em uma máquina Ubuntu local.</p>
+          <ul class="tags"><li>Azure Storage</li><li>Blob</li><li>File Share</li><li>SMB</li></ul>
+        </article>
+        <article class="card highlight" data-cat="pro">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>#</b> AWS Service Delivery</span><span><i>✔</i> EC2 for Windows Server</span><span><i>✔</i> AWS Systems Manager</span></div>
+          <h3 data-i18n="proj.0.t">AWS Service Delivery Program</h3>
+          <p data-i18n="proj.0.d">Participação em dois projetos do AWS SDP (EC2 for Windows Server e Systems Manager), com documentação técnica e organização de evidências para a validação da maturidade técnica do parceiro.</p>
+          <ul class="tags"><li>AWS Partner</li><li>EC2 Windows</li><li>Systems Manager</li><li data-i18n="tag.gov">Governança</li></ul>
+          <span class="when mono" data-i18n="proj.0.when">jan – jun 2025</span>
+        </article>
+        <article class="card" data-cat="containers">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> terraform apply</span><span><i>✔</i> ecs · alb · asg · rds</span><span><i>✔</i> acm · route53 · s3 state</span></div>
+          <h3 data-i18n="proj.1.t">App no ECS com Terraform, ALB e HTTPS</h3>
+          <p data-i18n="proj.1.d">Aplicação React + Node.js no ECS (EC2) com Auto Scaling Group em 2 AZs, ALB, RDS PostgreSQL Multi-AZ, Secrets Manager, ACM + Route 53 e state remoto em S3.</p>
+          <ul class="tags"><li>Terraform</li><li>ECS</li><li>ALB</li><li>RDS</li><li>Route 53</li></ul>
+          <a class="more" href="https://github.com/Gabriel-OliveiraTech/DESAFIOS-LABS-2.0-Terraform-ECS-ALB-ASG" target="_blank" rel="noopener" aria-label="GitHub: App no ECS com Terraform, ALB e HTTPS"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+        </article>
+        <article class="card" data-cat="automacao">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> aws sso login --profile dev</span><span><u>!</u> token expires in 10m</span><span><i>✔</i> session renewed</span></div>
+          <h3 data-i18n="proj.3.t">Monitor de sessão AWS SSO</h3>
+          <p data-i18n="proj.3.d">Ferramenta Linux que monitora tokens do IAM Identity Center, avisa antes de expirar e oferece renovação, com suporte a múltiplos perfis.</p>
+          <ul class="tags"><li>AWS CLI</li><li>IAM Identity Center</li><li>Bash</li></ul>
+          <a class="more" href="https://github.com/Gabriel-OliveiraTech/AWS-SSO-Session-Auto-Renewal-Monitor-for-AWS-CLI" target="_blank" rel="noopener" aria-label="GitHub: Monitor de sessão AWS SSO"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+        </article>
+        <article class="card" data-cat="automacao">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> aws scheduler list-schedules</span><span><i>→</i> cron(0 8 ? * MON-FRI *) start</span><span><i>→</i> cron(0 20 ? * MON-FRI *) stop</span></div>
+          <h3 data-i18n="proj.4.t">Start/Stop automático de Bastion Host</h3>
+          <p data-i18n="proj.4.d">Solução serverless com Lambda e agendamentos do EventBridge para ligar e desligar a instância fora do horário de uso, reduzindo custo.</p>
+          <ul class="tags"><li>Lambda</li><li>EventBridge</li><li>SAM</li><li>FinOps</li></ul>
+          <a class="more" href="https://github.com/Gabriel-OliveiraTech/Automation-Start-Stop-Bastion-Host" target="_blank" rel="noopener" aria-label="GitHub: Start/Stop automático de Bastion Host"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+        </article>
+        <article class="card" data-cat="containers">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> aws autoscaling \</span><span>    start-instance-refresh</span><span><i>✔</i> InProgress · 0 downtime</span></div>
+          <h3 data-i18n="proj.5.t">ECS sem downtime</h3>
+          <p data-i18n="proj.5.d">Customização de instâncias via Launch Template e atualização gradual com instance refresh do Auto Scaling Group, sem downtime.</p>
+          <ul class="tags"><li>ECS</li><li>Auto Scaling</li><li>Launch Template</li></ul>
+        </article>
+        <article class="card" data-cat="redes">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> curl -I https://cdn.example.com</span><span><i>→</i> HTTP/2 200</span><span><i>→</i> x-cache: Hit from cloudfront</span></div>
+          <h3 data-i18n="proj.7.t">CDN com CloudFront</h3>
+          <p data-i18n="proj.7.d">Roteamento do CloudFront para Elastic Beanstalk e S3 com OAC, domínio no Route 53 e deploy automatizado via Shell Script.</p>
+          <ul class="tags"><li>CloudFront</li><li>S3 OAC</li><li>Elastic Beanstalk</li></ul>
+        </article>
+        <article class="card highlight" data-cat="automacao">
+          <div class="cover mono" aria-hidden="true"><div class="cover-bar"><s></s><s></s><s></s></div><span><b>$</b> terraform apply</span><span><i>✔</i> s3 (private) + cloudfront oac</span><span><i>✔</i> invalidation /*</span></div>
+          <h3 data-i18n="proj.8.t">Este portfólio</h3>
+          <p data-i18n="proj.8.d">Site estático em bucket S3 privado, servido pelo CloudFront com OAC e HTTPS, provisionado e publicado com Terraform.</p>
+          <ul class="tags"><li>S3</li><li>CloudFront</li><li>Terraform</li></ul>
+        </article>
+        </div>
+        <button type="button" class="car-arrow prev" data-dir="-1" aria-label="Projetos anteriores" data-i18n-aria="car.prev" aria-controls="proj-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="car-arrow next" data-dir="1" aria-label="Próximos projetos" data-i18n-aria="car.next" aria-controls="proj-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <p class="more-gh"><a href="https://github.com/Gabriel-OliveiraTech" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span data-i18n="proj.all">Ver todos os repositórios no GitHub</span></a></p>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experiencia" class="wrap section">
+      <h2><span class="mono num">02.</span> <span data-i18n="exp.title">Experiência</span></h2>
+      <ol class="timeline">
+        <li>
+          <div class="when mono" data-i18n="exp.1.when">dez 2025 – jun 2026</div>
+          <h3><span data-i18n="exp.1.role">Analista de Suporte Public Cloud Jr</span> · <span class="org">Claranet Brasil</span></h3>
+          <ul>
+            <li data-i18n="exp.1.a">Provisionamento e configuração de recursos multicloud (AWS, GCP e Azure) para demandas de clientes e projetos.</li>
+            <li data-i18n="exp.1.b">Padronização de runbooks e procedimentos, agilizando a resolução de chamados recorrentes e o onboarding de novos analistas.</li>
+            <li data-i18n="exp.1.c">Criação, revisão e execução de GMUDs com foco em segurança, rastreabilidade e redução de riscos em produção.</li>
+            <li data-i18n="exp.1.d">Troubleshooting de serviços AWS (EC2, VPC, EBS, S3 e outros), restaurando ambientes e prevenindo reincidências.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when mono" data-i18n="exp.2.when">abr 2024 – dez 2025</div>
+          <h3><span data-i18n="exp.2.role">Analista de Infraestrutura Cloud</span> · <span class="org">FNC IT Solutions</span></h3>
+          <ul>
+            <li data-i18n="exp.2.a">Contribuição para a validação da empresa em dois programas AWS Service Delivery (EC2 for Windows Server e Systems Manager).</li>
+            <li data-i18n="exp.2.b">Desenho e implementação de arquiteturas AWS e OCI (foco AWS) com base no Well-Architected Framework.</li>
+            <li data-i18n="exp.2.c">Criação de calculadoras de custo (FinOps) que embasaram propostas comerciais e geraram economia para clientes.</li>
+            <li data-i18n="exp.2.d">Automação do provisionamento de infraestrutura com Terraform, acelerando entregas e padronizando implantações.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when mono" data-i18n="exp.3.when">fev 2023 – abr 2024</div>
+          <h3><span data-i18n="exp.3.role">Estágio em Infraestrutura de TI</span> · <span class="org">FNC IT Solutions</span></h3>
+          <ul>
+            <li data-i18n="exp.3.a">Suporte ao usuário e gestão de chamados via ITSM, com foco em resolução no primeiro contato.</li>
+            <li data-i18n="exp.3.b">Mapeamento e documentação de fluxos e procedimentos técnicos, reduzindo retrabalho da equipe.</li>
+            <li data-i18n="exp.3.c">Participação em projetos de automação que eliminaram tarefas manuais repetitivas.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CERTIFICAÇÕES -->
+    <section id="certificacoes" class="wrap section">
+      <h2><span class="mono num">03.</span> <span data-i18n="cert.title">Certificações &amp; Formação</span></h2>
+      <ul class="certs">
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/solutions-architect.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2024</span>
+            <strong>Solutions Architect – Associate</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 02/2027</span><a class="verify" href="https://www.credly.com/badges/9aa00cea-f3a1-41c7-8fce-50a4c055c99f" target="_blank" rel="noopener" aria-label="Verificar Solutions Architect – Associate"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/sysops.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2025</span>
+            <strong>SysOps Administrator – Associate</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 06/2028</span><a class="verify" href="https://www.credly.com/badges/0c3ad85e-9d60-4eab-9433-f556d19b542d" target="_blank" rel="noopener" aria-label="Verificar SysOps Administrator – Associate"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/developer.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2024</span>
+            <strong>Developer – Associate</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 07/2027</span><a class="verify" href="https://www.credly.com/badges/b6b46742-81f3-4b06-89b8-de9d652e9e34" target="_blank" rel="noopener" aria-label="Verificar Developer – Associate"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/cloud-practitioner.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2023</span>
+            <strong>Cloud Practitioner</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 06/2028</span><a class="verify" href="https://www.credly.com/badges/bd811966-1783-4b09-9228-b8ed883953b5" target="_blank" rel="noopener" aria-label="Verificar Cloud Practitioner"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert azure">
+          <div class="cert-badge"><img src="assets/badges/azure-associate.svg" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">Microsoft · 2026</span>
+            <strong>Azure Administrator Associate (AZ-104)</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 10/2027</span><a class="verify" href="https://learn.microsoft.com/en-us/users/gabrieloliveira-5546/credentials/417c0dc980003756" target="_blank" rel="noopener" aria-label="Verificar Azure Administrator Associate (AZ-104)"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert oci">
+          <div class="cert-badge"><img src="assets/badges/oracle-oci.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">Oracle · 2025</span>
+            <strong>OCI 2025 Migration Architect Professional</strong>
+            <div class="cert-foot"><span class="valid mono"><span data-i18n="cert.valid">Válida até</span> 10/2027</span><a class="verify" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=54ACC3BD42D14D8B5D9D02610A057F9E19753503CCF667638173745D485108CF" target="_blank" rel="noopener" aria-label="Verificar OCI 2025 Migration Architect Professional"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/wa-proficient.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2024</span>
+            <strong>Well-Architected Proficient</strong>
+            <div class="cert-foot"><a class="verify" href="https://www.credly.com/badges/88244db8-b19d-4fe5-9938-1bc90b9a2bcb" target="_blank" rel="noopener" aria-label="Verificar Well-Architected Proficient"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/partner-technical.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2023</span>
+            <strong>Partner Accreditation (Technical)</strong>
+            <div class="cert-foot"><a class="verify" href="https://www.credly.com/badges/33992955-5a2a-453d-a79e-c32d3f8b4787" target="_blank" rel="noopener" aria-label="Verificar Partner Accreditation (Technical)"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert finops">
+          <div class="cert-badge"><img src="assets/badges/finops.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">FinOps Foundation · 2026</span>
+            <strong>Introduction to FinOps</strong>
+            <div class="cert-foot"><a class="verify" href="https://verify.skilljar.com/c/q5j62qgunxp2" target="_blank" rel="noopener" aria-label="Verificar Introduction to FinOps"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+        <li class="cert aws">
+          <div class="cert-badge"><img src="assets/badges/academy.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
+          <div class="cert-body">
+            <span class="issuer">AWS · 2023</span>
+            <strong>AWS Academy Graduate – Cloud Foundations</strong>
+            <div class="cert-foot"><a class="verify" href="https://www.credly.com/badges/0423618b-a128-4ff0-9657-6890369176d2" target="_blank" rel="noopener" aria-label="Verificar AWS Academy Graduate – Cloud Foundations"><span data-i18n="cert.verify">Verificar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="roadmap">
+        <h3 data-i18n="road.title">Roadmap de estudos</h3>
+        <p class="road-sub" data-i18n="road.sub">Próximas certificações, em ordem de prioridade.</p>
+        <ol class="road">
+          <li class="step next" style="--c: #f59e0b">
+            <span class="step-num mono">01</span>
+            <span class="step-tag mono" data-i18n="road.next">próxima meta</span>
+            <div class="step-body">
+              <span class="issuer">AWS · SAP-C02</span>
+              <strong>AWS Certified Solutions Architect – Professional</strong>
+              <p data-i18n="road.1">Desenhar arquiteturas complexas em escala: multi-conta, migração, alta disponibilidade e otimização de custos.</p>
+            </div>
+          </li>
+          <li class="step" style="--c: #2dd4bf">
+            <span class="step-num mono">02</span>
+            <div class="step-body">
+              <span class="issuer">FinOps Foundation · FOCP</span>
+              <strong>FinOps Certified Practitioner</strong>
+              <p data-i18n="road.2">Formalizar a prática de FinOps que já aplico em calculadoras de custo e propostas comerciais.</p>
+            </div>
+          </li>
+          <li class="step" style="--c: #a78bfa">
+            <span class="step-num mono">03</span>
+            <div class="step-body">
+              <span class="issuer">HashiCorp</span>
+              <strong>Terraform Associate</strong>
+              <p data-i18n="road.3">Validar a infraestrutura como código que uso no dia a dia e neste próprio site.</p>
+            </div>
+          </li>
+          <li class="step" style="--c: #60a5fa">
+            <span class="step-num mono">04</span>
+            <div class="step-body">
+              <span class="issuer">CNCF · Linux Foundation</span>
+              <strong>CKA – Certified Kubernetes Administrator</strong>
+              <p data-i18n="road.4">Orquestração de containers com Kubernetes, complementando a experiência com ECS e Docker.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="edu">
+        <div>
+          <h3 data-i18n="edu.title">Formação</h3>
+          <p data-i18n="edu.degree">CST em Análise e Desenvolvimento de Sistemas · UNINTER · set 2022 – fev 2025</p>
+        </div>
+        <div>
+          <h3 data-i18n="edu.lang">Idiomas</h3>
+          <p data-i18n="edu.langv">Português nativo · Inglês: leitura técnica, conversação em desenvolvimento</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="wrap section">
+      <h2><span class="mono num">04.</span> <span data-i18n="about.title">Sobre mim</span></h2>
+      <div class="about">
+        <div>
+          <p data-i18n="about.p1">Profissional de cloud com cerca de 3 anos em TI e experiência em desenho, implementação e sustentação de soluções em ambientes multicloud (AWS, Azure, GCP e OCI), com foco em AWS.</p>
+          <p data-i18n="about.p2">Atuo com troubleshooting, alta disponibilidade, monitoramento e gestão de mudanças (GMUD), com base no Well-Architected Framework, em FinOps e em automação via Terraform. Sigo evoluindo com labs práticos e desafios técnicos em cloud.</p>
+          <p data-i18n="about.p3">Este site é um dos meus projetos: ele roda em um bucket S3 privado atrás do CloudFront, tudo provisionado com Terraform.</p>
+        </div>
+        <div class="skills">
+          <h3 data-i18n="about.skills">Competências</h3>
+          <dl>
+            <dt>Cloud</dt>
+            <dd data-i18n="about.sk1v">AWS (foco) · Azure · GCP · OCI · Cloud Migration</dd>
+            <dt data-i18n="about.sk2">Serviços AWS</dt>
+            <dd>EC2 · S3 · RDS · VPC · EBS · IAM · CloudWatch · Route 53 · CloudFront · Systems Manager · Elastic Beanstalk · ECS · Auto Scaling</dd>
+            <dt data-i18n="about.sk3">Arquitetura &amp; segurança</dt>
+            <dd data-i18n="about.sk3v">Well-Architected Framework · Alta disponibilidade · IAM e privilégio mínimo</dd>
+            <dt data-i18n="about.sk4">IaC &amp; automação</dt>
+            <dd data-i18n="about.sk4v">Terraform · Shell Script · Docker · ECS · noções de microsserviços</dd>
+            <dt data-i18n="about.sk5">Observabilidade</dt>
+            <dd>CloudWatch · Zabbix · Grafana · FinOps · Linux · Windows</dd>
+            <dt data-i18n="about.sk6">Operação</dt>
+            <dd data-i18n="about.sk6v">Troubleshooting · Incident Management · GMUD · ITSM · Runbooks · Documentação técnica</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÕES -->
+    <section id="recomendacoes" class="wrap section">
+      <h2><span class="mono num">05.</span> <span data-i18n="rec.title">Recomendações</span></h2>
+      <div class="recs">
+        <figure class="rec" style="--c: #2dd4bf">
+          <blockquote><p data-i18n="rec.1">Extremamente competente, sendo um ótimo profissional para trabalhar em equipe, sempre à disposição para apoiar. […] tive a oportunidade de trabalhar em conjunto para a implementação de uma solução que permitisse a notificação de alertas do serviço do Zabbix via WhatsApp, garantindo a centralização e o acionamento mais eficiente dos alertas do NOC.</p></blockquote>
+          <figcaption>
+            <span class="rec-avatar mono" aria-hidden="true">GB</span>
+            <span class="rec-who"><strong>Gustavo Barros</strong><span data-i18n="rec.1.role">Analista de Monitoramento &amp; Observabilidade</span><span class="rec-ctx" data-i18n="rec.1.ctx">Trabalhou com Gabriel na FNC IT Solutions</span></span>
+          </figcaption>
+        </figure>
+        <figure class="rec" style="--c: #f59e0b">
+          <blockquote><p data-i18n="rec.2">[…] o Gabriel acabou me ajudando em algumas demandas e também compartilhando bastante conhecimento comigo no dia a dia. […] Além de ser uma pessoa muito simpática e fácil de trabalhar, o Gabriel é extremamente dedicado e comprometido.</p></blockquote>
+          <figcaption>
+            <span class="rec-avatar mono" aria-hidden="true">RL</span>
+            <span class="rec-who"><strong>Roberto Lima</strong><span data-i18n="rec.2.role">Cloud Support · Cloud Analyst</span><span class="rec-ctx" data-i18n="rec.2.ctx">Trabalhou com Gabriel na Claranet, no time de Public Cloud</span></span>
+          </figcaption>
+        </figure>
+        <figure class="rec" style="--c: #a78bfa">
+          <blockquote><p data-i18n="rec.3">Um dos seus principais diferenciais é a vontade constante de aprender. […] Sua capacidade de aprendizado é rápida, e sua inteligência analítica permite compreender tecnologias e processos com facilidade, adaptando-se rapidamente a novos cenários.</p></blockquote>
+          <figcaption>
+            <span class="rec-avatar mono" aria-hidden="true">RA</span>
+            <span class="rec-who"><strong>Rafael Artioli</strong><span data-i18n="rec.3.role">Cloud Analyst · DevOps · SRE</span><span class="rec-ctx" data-i18n="rec.3.ctx">Trabalhou com Gabriel na Claranet, no time de Public Cloud</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="rec-note"><span data-i18n="rec.note">Trechos de recomendações públicas no LinkedIn.</span> <a href="https://www.linkedin.com/in/gabrieloliveira-tech/details/recommendations/" target="_blank" rel="noopener"><span data-i18n="rec.all">Ler completas no LinkedIn</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></p>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="wrap section contact">
+      <h2><span class="mono num">06.</span> <span data-i18n="contact.title">Vamos conversar</span></h2>
+      <p data-i18n="contact.p">Estou aberto a oportunidades em Cloud Engineering, Arquitetura de Soluções e Cloud Operations. O jeito mais rápido de falar comigo é pelo LinkedIn ou por e-mail.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/gabrieloliveira-tech" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:gabrielandradecontato@hotmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="email-full">gabrielandradecontato@hotmail.com</span><span class="email-short">E-mail</span></a>
+        <a class="btn" href="assets/curriculo.pdf" download="Curriculo-Gabriel-Oliveira.pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span data-i18n="hero.cta2">Baixar currículo (PDF)</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer mono">
+    <span>© <span id="year">2026</span> Gabriel Andrade de Oliveira</span>
+    <span data-i18n="footer">Hospedado em S3 + CloudFront · feito com Terraform</span>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Diagrama ampliado" data-i18n-aria="lb.label">
+    <button type="button" class="lb-close" aria-label="Fechar" data-i18n-aria="lb.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <script src="main.js"></script>
+  <script src="bg.js" defer></script>
+</body>
+</html>
