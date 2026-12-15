@@ -77,7 +77,7 @@ portfolio/
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── scripts/
 │   ├── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
-│   └── og-image.sh       # gera a imagem de prévia do link (1200 × 630) a partir de design/og-image.html
+│   └── og-image.sh       # gera a imagem de prévia do link (2400 × 1260) a partir de design/og-image.html
 ├── .github/
 │   ├── workflows/deploy.yml  # deploy automático a cada push em site/
 │   └── dependabot.yml        # PRs semanais com versões novas das actions
