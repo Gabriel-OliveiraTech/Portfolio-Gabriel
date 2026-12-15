@@ -44,7 +44,7 @@ Os detalhes de cada recurso estão em [docs/infraestrutura.md](docs/infraestrutu
 - **Sobre mim** com foto no AWS Summit São Paulo 2025.
 - **Recomendações** do LinkedIn, experiência e currículo em PDF.
 - **Fundo animado** com um diagrama de arquitetura cloud desenhado em canvas.
-- **Prévia ao compartilhar** (Open Graph e Twitter Card): captura da home, título e descrição no LinkedIn, WhatsApp e Slack.
+- **Prévia ao compartilhar** (Open Graph e Twitter Card): imagem no visual da home, título e descrição no LinkedIn, WhatsApp e Slack.
 
 ### Qualidade
 
@@ -77,12 +77,12 @@ portfolio/
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── scripts/
 │   ├── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
-│   └── og-image.sh       # gera a imagem de prévia do link (captura da home, 1200 × 630)
+│   └── og-image.sh       # gera a imagem de prévia do link (1200 × 630) a partir de design/og-image.html
 ├── .github/
 │   ├── workflows/deploy.yml  # deploy automático a cada push em site/
 │   └── dependabot.yml        # PRs semanais com versões novas das actions
 ├── docs/                 # guias: infraestrutura e certificações
-└── design/               # fontes dos diagramas (draw.io) e estudos visuais
+└── design/               # fontes dos diagramas (draw.io), imagem de prévia (og-image.html) e estudos visuais
 ```
 
 ---

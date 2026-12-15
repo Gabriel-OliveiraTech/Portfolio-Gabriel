@@ -68,7 +68,7 @@ Pronto: ela sai do roadmap, entra na lista, as metas são renumeradas e o contad
 | Onde | O que mudar |
 |---|---|
 | `site/index.html`, no `<head>` | O número em `description`, `og:description`, `twitter:description` e `og:image:alt` |
-| `site/assets/og-image.jpg` | A imagem de prévia é uma captura da home, então mostra o "4x" antigo. Gere de novo com `scripts/og-image.sh` (na raiz do projeto) e aumente o `?v=` do endereço da imagem em `og:image` e `twitter:image`, senão o LinkedIn continua mostrando a antiga do cache dele |
+| `design/og-image.html` | O "4x" da imagem de prévia. Depois gere a imagem de novo com `scripts/og-image.sh` (na raiz do projeto) e aumente o `?v=` do endereço da imagem em `og:image` e `twitter:image`, senão o LinkedIn continua mostrando a antiga do cache dele |
 
 O Google e o LinkedIn leem esses textos direto do HTML, sem rodar o JavaScript que monta o contador.
 
