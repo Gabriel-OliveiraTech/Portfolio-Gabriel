@@ -35,7 +35,7 @@ variable "hosted_zone_name" {
 }
 
 variable "github_repository" {
-  description = "Repositório (dono/nome) autorizado a publicar o site pelo GitHub Actions."
+  description = "Repositório autorizado a publicar pelo GitHub Actions, no formato do token OIDC: dono@id/nome@id. Os IDs numéricos não mudam, então renomear ou recriar um repositório com o mesmo nome não herda a permissão."
   type        = string
-  default     = "Gabriel-OliveiraTech/Portfolio-Gabriel"
+  default     = "Gabriel-OliveiraTech@92640958/Portfolio-Gabriel@1491579748"
 }

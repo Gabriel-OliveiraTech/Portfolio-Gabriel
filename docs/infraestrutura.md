@@ -184,7 +184,7 @@ Nenhuma chave de acesso da AWS fica guardada no GitHub. A cada execução:
 | Recurso | O que faz |
 |---|---|
 | `aws_iam_openid_connect_provider.github` | Cadastra o GitHub (`token.actions.githubusercontent.com`) como emissor de identidade confiável. Só pode existir um por conta |
-| `data.aws_iam_policy_document.github_trust` | Quem pode assumir o papel: só tokens com `aud = sts.amazonaws.com` e `sub = repo:Gabriel-OliveiraTech/Portfolio-Gabriel:ref:refs/heads/main` |
+| `data.aws_iam_policy_document.github_trust` | Quem pode assumir o papel: só tokens com `aud = sts.amazonaws.com` e `sub = repo:Gabriel-OliveiraTech@92640958/Portfolio-Gabriel@1491579748:ref:refs/heads/main` |
 | `aws_iam_role.github_deploy` | O papel que o workflow assume, com sessão máxima de 1 hora |
 | `aws_iam_role_policy.github_deploy` | O que o papel pode fazer (tabela abaixo) |
 
@@ -194,7 +194,7 @@ Nenhuma chave de acesso da AWS fica guardada no GitHub. A cada execução:
 | `s3:PutObject`, `s3:DeleteObject` | Arquivos do bucket do site | Enviar e apagar arquivos |
 | `cloudfront:CreateInvalidation`, `cloudfront:GetInvalidation` | Só esta distribuição | Limpar o cache e esperar terminar |
 
-**Segurança:** a condição `sub` impede que outro repositório, um fork ou outra branch assumam o papel. E mesmo que o papel fosse usado indevidamente, ele só consegue mexer nos arquivos do site: não altera o CloudFront, o WAF, o DNS nem o IAM.
+**Segurança:** a condição `sub` impede que outro repositório, um fork ou outra branch assumam o papel. O GitHub inclui no `sub` os **IDs numéricos** do dono e do repositório, que nunca mudam: se alguém apagar o repositório e criar outro com o mesmo nome, o ID será outro e a AWS recusa. A comparação é exata (`StringEquals`), então o formato precisa bater letra por letra. Se o deploy falhar com *Not authorized to perform sts:AssumeRoleWithWebIdentity*, compare o `sub` recebido (no CloudTrail, evento `AssumeRoleWithWebIdentity`) com o do papel. E mesmo que o papel fosse usado indevidamente, ele só consegue mexer nos arquivos do site: não altera o CloudFront, o WAF, o DNS nem o IAM.
 
 ### O workflow ([`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml))
 
@@ -285,7 +285,7 @@ Valores de quem usa o código, preenchidos no `terraform.tfvars`.
 | `price_class` | `PriceClass_All` | Pontos de presença usados |
 | `domain_name` | `gabrieloliveira-cloud.com.br` | Domínio do site. Vazio = usa o `*.cloudfront.net` |
 | `hosted_zone_name` | `gabrieloliveira-cloud.com.br` | Zona do Route 53 que contém o domínio |
-| `github_repository` | `Gabriel-OliveiraTech/Portfolio-Gabriel` | Repositório autorizado a publicar pelo GitHub Actions |
+| `github_repository` | `Gabriel-OliveiraTech@92640958/Portfolio-Gabriel@1491579748` | Repositório autorizado a publicar pelo GitHub Actions, no formato do token OIDC (`dono@id/nome@id`) |
 
 **Variable ou locals?**
 

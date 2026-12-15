@@ -13,7 +13,9 @@ resource "aws_iam_openid_connect_provider" "github" {
   client_id_list = ["sts.amazonaws.com"]
 }
 
-# Quem pode assumir o papel: só o workflow deste repositório, rodando na main
+# Quem pode assumir o papel: só o workflow deste repositório, rodando na main.
+# O GitHub envia o "sub" com os IDs numéricos do dono e do repositório
+# (repo:dono@id/nome@id:ref:refs/heads/main); a comparação é exata (StringEquals).
 data "aws_iam_policy_document" "github_trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
