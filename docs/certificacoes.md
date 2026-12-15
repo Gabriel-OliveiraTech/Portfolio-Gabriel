@@ -150,7 +150,7 @@ Abra **http://localhost:8765** e confira a seção de Certificações, nos dois 
 cd ~/Projects/portfolio
 git add site/data/certs.json site/assets/badges/
 git commit -m "Certificação: <nome>"
-cd infra && terraform apply
+git push
 ```
 
-Quando o deploy automático (GitHub Actions) estiver pronto, basta o `git push`.
+O GitHub Actions publica o site sozinho em cerca de 1 a 2 minutos. Acompanhe na aba **Actions** do repositório: ✅ verde = publicado, ❌ vermelho = falhou (clique para ver o erro).

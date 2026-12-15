@@ -1,0 +1,39 @@
+# Publica o site a cada push na main que mude algo em site/.
+# Autenticação na AWS por OIDC: nenhuma chave fica guardada no GitHub.
+name: Deploy do site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/deploy-site.sh"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch: # botão "Run workflow" para publicar manualmente
+
+# Permissões mínimas do token do GitHub nesta execução
+permissions:
+  id-token: write # pedir o token OIDC que a AWS troca por credenciais temporárias
+  contents: read  # ler o código do repositório
+
+# Se dois pushes chegarem juntos, um deploy espera o outro terminar
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Entrar na AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Publicar no S3 e limpar o cache do CloudFront
+        run: bash scripts/deploy-site.sh "${{ vars.SITE_BUCKET }}" "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}"

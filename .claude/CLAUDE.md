@@ -7,7 +7,7 @@ Sempre que algum arquivo do projeto for alterado, verificar se os arquivos Markd
 | Arquivo | Atualizar quando mudar... |
 |---|---|
 | `README.md` | Arquitetura, serviços usados, funcionalidades do site, estrutura de pastas, comandos para rodar ou publicar, notas do Lighthouse, próximos passos |
-| `docs/infraestrutura.md` | Qualquer `.tf` em `infra/`: recursos, configurações, locals, variáveis (inclusive valores padrão), outputs, regras do WAF ou do plano |
+| `docs/infraestrutura.md` | Qualquer `.tf` em `infra/`: recursos, configurações, locals, variáveis (inclusive valores padrão), outputs, regras do WAF ou do plano. Também `scripts/deploy-site.sh` (tipos de arquivo, cache) e `.github/workflows/deploy.yml` |
 | `docs/certificacoes.md` | `site/certs.js` ou o formato de `site/data/certs.json`: campos, cores, regras do contador e do roadmap |
 | `CHECKLIST.md` (local, fora do Git) | Uma tarefa do checklist foi concluída ou surgiu uma nova |
 

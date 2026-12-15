@@ -19,6 +19,7 @@ flowchart LR
     TF[Terraform] -.provisiona.-> S3
     TF -.-> CF
     TF -.-> WAF
+    GH[GitHub Actions] -->|OIDC · s3 cp + invalidação| S3
 ```
 
 | Camada | Serviço | Decisão |
@@ -28,7 +29,8 @@ flowchart LR
 | Segurança | **AWS WAF** | Regras gerenciadas da AWS: OWASP comum, reputação de IP e entradas maliciosas conhecidas |
 | Domínio | **Route 53 + ACM** | Domínio próprio com certificado TLS 1.2+ |
 | Custo | **Plano Free do CloudFront** | Preço fixo de US$ 0 por mês, com CloudFront, WAF e Route 53 inclusos e sem cobrança por excesso |
-| IaC | **Terraform** | Tudo como código: bucket, CDN, WAF, DNS, plano, envio dos arquivos e invalidação de cache |
+| IaC | **Terraform** | Infraestrutura como código: bucket, CDN, WAF, DNS, plano e o papel IAM do deploy |
+| CI/CD | **GitHub Actions + OIDC** | A cada push em `site/`, publica no S3 e limpa o cache. Sem chaves de acesso guardadas: credenciais temporárias de um papel IAM que só grava no bucket e invalida a distribuição |
 
 Os detalhes de cada recurso estão em [docs/infraestrutura.md](docs/infraestrutura.md).
 
@@ -70,8 +72,12 @@ portfolio/
 │   ├── bg.js             # fundo animado (canvas)
 │   ├── data/certs.json   # fonte única das certificações
 │   └── assets/           # imagens, selos, diagramas, fontes, currículo
-├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano)
+├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano, OIDC)
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
+├── scripts/
+│   └── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
+├── .github/workflows/
+│   └── deploy.yml        # deploy automático a cada push em site/
 ├── docs/                 # guias: infraestrutura e certificações
 └── design/               # fontes dos diagramas (draw.io), imagem de prévia (og-image.html) e estudos visuais
 ```
@@ -90,7 +96,9 @@ python3 -m http.server 8765
 
 O servidor local é necessário porque o navegador bloqueia a leitura do `certs.json` quando o `index.html` é aberto direto do disco.
 
-**Publicar**
+**Publicar o conteúdo** (textos, imagens, certificações): basta o `git push` na `main`. O GitHub Actions publica sozinho e o resultado aparece na aba **Actions** do repositório.
+
+**Criar ou mudar a infraestrutura** (arquivos `.tf`):
 
 ```bash
 # 1. Uma vez só: bucket S3 do state remoto
@@ -104,14 +112,14 @@ cp terraform.tfvars.example terraform.tfvars   # preencha o perfil da AWS (o dom
 terraform init
 terraform plan
 terraform apply
+
+# 3. Uma vez só: copie os outputs para as variáveis do repositório no GitHub
+#    (Settings → Secrets and variables → Actions → Variables)
+terraform output   # github_actions_role_arn, bucket_name, distribution_id
 ```
 
 ---
 
 ## Tecnologias
 
-`AWS` · `S3` · `CloudFront` · `WAF` · `Route 53` · `ACM` · `Terraform` · `HTML` · `CSS` · `JavaScript`
-
-## Próximos passos
-
-- Deploy automático com GitHub Actions + OIDC, sem chaves de acesso fixas
+`AWS` · `S3` · `CloudFront` · `WAF` · `Route 53` · `ACM` · `IAM (OIDC)` · `Terraform` · `GitHub Actions` · `HTML` · `CSS` · `JavaScript`

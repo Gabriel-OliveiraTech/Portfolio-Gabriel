@@ -33,3 +33,9 @@ variable "hosted_zone_name" {
   type        = string
   default     = "gabrieloliveira-cloud.com.br"
 }
+
+variable "github_repository" {
+  description = "Repositório (dono/nome) autorizado a publicar o site pelo GitHub Actions."
+  type        = string
+  default     = "Gabriel-OliveiraTech/Portfolio-Gabriel"
+}

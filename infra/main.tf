@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.6"
+  required_version = ">= 1.10" # 1.10+: lock nativo no S3 (use_lockfile) e blocos "removed"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -47,40 +47,7 @@ provider "aws" {
 }
 
 locals {
-  site_dir   = "${path.module}/../site"
   use_domain = var.domain_name != ""
-
-  content_types = {
-    html  = "text/html; charset=utf-8"
-    css   = "text/css; charset=utf-8"
-    js    = "application/javascript; charset=utf-8"
-    json  = "application/json"
-    svg   = "image/svg+xml"
-    png   = "image/png"
-    jpg   = "image/jpeg"
-    jpeg  = "image/jpeg"
-    webp  = "image/webp"
-    ico   = "image/x-icon"
-    pdf   = "application/pdf"
-    txt   = "text/plain; charset=utf-8"
-    woff2 = "font/woff2"
-  }
-
-  # Cache por tipo. O deploy invalida o CloudFront, então a CDN pode guardar por 1 dia (s-maxage).
-  # HTML/CSS/JS: o navegador revalida a cada visita (ETag, resposta 304 barata) para nunca ficar desatualizado.
-  # Fontes não mudam: 1 ano. Imagens e PDF: 1 dia no navegador.
-  cache_revalidate = "public, max-age=0, s-maxage=86400, must-revalidate"
-  cache_by_ext = {
-    html  = local.cache_revalidate
-    css   = local.cache_revalidate
-    js    = local.cache_revalidate
-    json  = local.cache_revalidate
-    txt   = local.cache_revalidate
-    woff2 = "public, max-age=31536000, immutable"
-  }
-  cache_default = "public, max-age=86400"
-
-  site_files = fileset(local.site_dir, "**")
 }
 
 resource "random_id" "suffix" {
@@ -165,16 +132,15 @@ resource "aws_s3_bucket_policy" "site" {
   depends_on = [aws_s3_bucket_public_access_block.site]
 }
 
-# Arquivos do site
-resource "aws_s3_object" "site" {
-  for_each = local.site_files
+# Os arquivos do site NÃO são gerenciados pelo Terraform: quem envia é o deploy
+# (scripts/deploy-site.sh, rodado pelo GitHub Actions a cada push em site/).
+# O bloco "removed" tira os objetos do state sem apagá-los do bucket.
+removed {
+  from = aws_s3_object.site
 
-  bucket        = aws_s3_bucket.site.id
-  key           = each.value
-  source        = "${local.site_dir}/${each.value}"
-  etag          = filemd5("${local.site_dir}/${each.value}")
-  content_type  = lookup(local.content_types, lower(element(split(".", each.value), length(split(".", each.value)) - 1)), "application/octet-stream")
-  cache_control = lookup(local.cache_by_ext, lower(element(split(".", each.value), length(split(".", each.value)) - 1)), local.cache_default)
+  lifecycle {
+    destroy = false
+  }
 }
 
 # ---------------------------------------------------------------------------
@@ -310,13 +276,11 @@ resource "aws_pricingplanmanager_subscription" "site" {
   )
 }
 
-# Limpa o cache do CloudFront sempre que algum arquivo do site mudar
-resource "terraform_data" "invalidate" {
-  triggers_replace = [for f in local.site_files : filemd5("${local.site_dir}/${f}")]
+# A invalidação do cache também passou para o deploy (scripts/deploy-site.sh)
+removed {
+  from = terraform_data.invalidate
 
-  provisioner "local-exec" {
-    command = "aws cloudfront create-invalidation --distribution-id ${aws_cloudfront_distribution.site.id} --paths '/*' ${var.aws_profile != null ? "--profile ${var.aws_profile}" : ""}"
+  lifecycle {
+    destroy = false
   }
-
-  depends_on = [aws_s3_object.site]
 }
