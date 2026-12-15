@@ -22,3 +22,4 @@ LANGUAGE=pt_BR google-chrome --headless=new --disable-gpu --hide-scrollbars \
 
 python3 -c "from PIL import Image; Image.open('$TMP/og.png').convert('RGB').save('$OUT', quality=88, optimize=True, progressive=True)"
 echo "Gerado: $OUT"
+echo "Lembrete: aumente o ?v= de og:image e twitter:image em site/index.html (cache do LinkedIn)."
