@@ -68,7 +68,7 @@ Pronto: ela sai do roadmap, entra na lista, as metas são renumeradas e o contad
 | Onde | O que mudar |
 |---|---|
 | `site/index.html`, no `<head>` | O número em `description`, `og:description`, `twitter:description` e `og:image:alt` |
-| `design/og-image.html` | A etiqueta "4x AWS Certified". Depois gere a imagem de novo (o comando está no início do arquivo) |
+| `site/assets/og-image.jpg` | A imagem de prévia é uma captura da home, então mostra o "4x" antigo. Gere de novo com `scripts/og-image.sh` (na raiz do projeto) |
 
 O Google e o LinkedIn leem esses textos direto do HTML, sem rodar o JavaScript que monta o contador.
 

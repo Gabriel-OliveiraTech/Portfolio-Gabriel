@@ -41,9 +41,10 @@ Os detalhes de cada recurso estão em [docs/infraestrutura.md](docs/infraestrutu
 - **Bilíngue (PT/EN)**, com troca instantânea e sem recarregar a página.
 - **Projetos e labs** em carrossel, com filtros por categoria e diagramas de arquitetura ampliáveis.
 - **Certificações e roadmap de estudos** gerados a partir de um único arquivo JSON ([guia](docs/certificacoes.md)).
+- **Sobre mim** com foto no AWS Summit São Paulo 2025.
 - **Recomendações** do LinkedIn, experiência e currículo em PDF.
 - **Fundo animado** com um diagrama de arquitetura cloud desenhado em canvas.
-- **Prévia ao compartilhar** (Open Graph e Twitter Card): imagem, título e descrição no LinkedIn, WhatsApp e Slack.
+- **Prévia ao compartilhar** (Open Graph e Twitter Card): captura da home, título e descrição no LinkedIn, WhatsApp e Slack.
 
 ### Qualidade
 
@@ -75,12 +76,13 @@ portfolio/
 ├── infra/                # Terraform (S3, CloudFront, WAF, Route 53, plano, OIDC)
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── scripts/
-│   └── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
+│   ├── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
+│   └── og-image.sh       # gera a imagem de prévia do link (captura da home, 1200 × 630)
 ├── .github/
 │   ├── workflows/deploy.yml  # deploy automático a cada push em site/
 │   └── dependabot.yml        # PRs semanais com versões novas das actions
 ├── docs/                 # guias: infraestrutura e certificações
-└── design/               # fontes dos diagramas (draw.io), imagem de prévia (og-image.html) e estudos visuais
+└── design/               # fontes dos diagramas (draw.io) e estudos visuais
 ```
 
 ---

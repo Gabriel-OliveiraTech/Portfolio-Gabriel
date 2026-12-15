@@ -16,6 +16,8 @@ const EN = {
   "hero.cta2": "Download résumé (PDF)",
 
   "about.title": "About me",
+  "about.photo.alt": "Gabriel smiling at AWS Summit São Paulo 2025, with the AWS logo in the background and the event badge",
+  "about.photo.cap": "AWS Summit São Paulo · Aug 13, 2025",
   "about.p1": "Cloud professional with about 3 years in IT, experienced in designing, implementing and running solutions in multicloud environments (AWS, Azure, GCP and OCI), with a focus on AWS.",
   "about.p2": "I work on troubleshooting, high availability, monitoring and change management, grounded in the Well-Architected Framework, FinOps and Terraform automation. I keep growing through hands-on labs and cloud challenges.",
   "about.p3": "This website is one of my projects: it runs from a private S3 bucket behind CloudFront, all provisioned with Terraform.",

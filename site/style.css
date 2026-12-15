@@ -93,6 +93,14 @@ h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
 
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; }
 .about p { color: var(--muted); margin-top: 0; }
+.about-photo { margin: 2.2rem 0 0; max-width: 340px; }
+.about-photo img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line);   /* moldura dupla, igual à imagem de prévia */
+}
+.about-photo figcaption { margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+.about-photo figcaption::before { content: "▸ "; color: var(--accent); }
 .skills { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
 .skills dl { margin: 0; }
 .skills dt { font: 600 .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-top: 1rem; }
