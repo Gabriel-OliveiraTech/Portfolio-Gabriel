@@ -26,11 +26,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Actions fixadas pelo hash do commit (imutável); o comentário diz a versão.
+      # O Dependabot (.github/dependabot.yml) abre um PR quando sair versão nova.
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # não guarda o token do GitHub no .git: o deploy não faz push
 
       - name: Entrar na AWS via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-1

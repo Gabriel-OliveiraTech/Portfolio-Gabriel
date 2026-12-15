@@ -204,9 +204,21 @@ Nenhuma chave de acesso da AWS fica guardada no GitHub. A cada execução:
 | `on.workflow_dispatch` | Botão "Run workflow" na aba Actions, para publicar manualmente |
 | `permissions` | `id-token: write` para pedir o token OIDC e `contents: read` para ler o código. Nada além disso |
 | `concurrency` | Se dois pushes chegarem juntos, um deploy espera o outro |
-| `actions/checkout` | Baixa o código do repositório na máquina do GitHub |
-| `aws-actions/configure-aws-credentials` | Faz a troca OIDC (passos 1 a 3) usando `vars.AWS_ROLE_ARN` |
+| `actions/checkout@<hash> # v7.0.1` | Baixa o código do repositório na máquina do GitHub. `persist-credentials: false` não guarda o token do GitHub no disco, porque o deploy não faz push |
+| `aws-actions/configure-aws-credentials@<hash> # v6.3.2` | Faz a troca OIDC (passos 1 a 3) usando `vars.AWS_ROLE_ARN` |
 | `scripts/deploy-site.sh` | Envia os arquivos e limpa o cache |
+
+**Actions fixadas pelo hash do commit:**
+
+| | Tag (`@v7`) | Hash (`@3d3c42e...`) |
+|---|---|---|
+| Pode mudar sem você saber | Sim: o dono da action pode mover a tag | Não: o hash identifica um código exato |
+| Risco | Se a action for comprometida, o código novo roda no seu deploy com acesso ao token OIDC (caso real: `tj-actions/changed-files`, em março de 2025) | Só roda o código que você aprovou |
+| Atualização | Automática | Pelo Dependabot (abaixo) |
+
+As versões usadas rodam no Node.js 24. O Node.js 20 está sendo descontinuado nos runners do GitHub.
+
+**Dependabot ([`.github/dependabot.yml`](../.github/dependabot.yml)):** toda semana confere se saiu versão nova das actions. Se saiu, abre um pull request com o hash novo. Antes de aprovar, leia as notas de lançamento da action.
 
 **Variáveis do repositório** (GitHub → Settings → Secrets and variables → Actions → aba **Variables**). Não são segredos, mas ficam fora do código:
 

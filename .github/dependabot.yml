@@ -1,0 +1,10 @@
+# Dependabot: abre um pull request quando sair versão nova de uma action usada nos workflows,
+# já com o hash do commit novo. Revise as notas de lançamento antes de aprovar.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"

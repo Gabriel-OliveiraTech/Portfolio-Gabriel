@@ -76,8 +76,9 @@ portfolio/
 │   └── bootstrap/        # bucket S3 do state remoto (roda uma vez)
 ├── scripts/
 │   └── deploy-site.sh    # envia site/ ao S3 com Content-Type e cache, e invalida o CloudFront
-├── .github/workflows/
-│   └── deploy.yml        # deploy automático a cada push em site/
+├── .github/
+│   ├── workflows/deploy.yml  # deploy automático a cada push em site/
+│   └── dependabot.yml        # PRs semanais com versões novas das actions
 ├── docs/                 # guias: infraestrutura e certificações
 └── design/               # fontes dos diagramas (draw.io), imagem de prévia (og-image.html) e estudos visuais
 ```
